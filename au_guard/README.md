@@ -18,3 +18,5 @@ go run ./cmd/artifact-demo
 Модуль example.org/auguard расположен в au_guard/, отдельно от модуля lab01/. Точная версия Go записана в toolchain.txt. check включает форматирование, go vet, обычные тесты, CGO_ENABLED=1 go test -race и сборку. Основа среды и прежние проверки сохранены в evidence/lab01..lab05.
 
 Лабораторная 7: `go run ./cmd/hash-demo` вычисляет SHA-256 фиксированного fixture через /usr/bin/sha256sum и атомарно обновляет локальный отчёт.
+
+Лабораторная 8: `./bin/au-guard serve --addr 127.0.0.1:8080`; API GET /healthz, GET /readyz, POST /v1/events. Серверный request ID, строгий JSON и ограничение тела 1 MiB.

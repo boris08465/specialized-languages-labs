@@ -37,7 +37,7 @@ func TestRunEmpty(t *testing.T) {
 
 func TestRunArguments(t *testing.T) {
 	for _, args := range [][]string{
-		nil, {"serve"}, {"ingest", "--unknown"}, {"ingest", "--input"},
+		nil, {"unknown"}, {"ingest", "--unknown"}, {"ingest", "--input"},
 		{"ingest", "--workers", "zero"}, {"ingest", "--workers", "0"}, {"ingest", "--workers", "17"},
 		{"ingest", "--queue", "0"}, {"ingest", "--queue", "65"},
 		{"ingest", "--max-events", "0"}, {"ingest", "--max-events", "1001"},

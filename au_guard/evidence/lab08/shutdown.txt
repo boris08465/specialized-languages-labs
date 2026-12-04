@@ -1,0 +1,1 @@
+SIGINT exit=130 wait_seconds=0.003451

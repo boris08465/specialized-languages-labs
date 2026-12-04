@@ -1,0 +1,85 @@
+[
+  {
+    "method": "GET",
+    "path": "/healthz",
+    "status": 200,
+    "request_id": "ab2d5740e28c1caa5b840d2aa080a344",
+    "response": {
+      "status": "alive"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/readyz",
+    "status": 200,
+    "request_id": "1261f4412ee30696a1eca9c38f8dc373",
+    "response": {
+      "status": "ready"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/events",
+    "status": 200,
+    "request_id": "ea848dfaf8bbac1f45332291a776e39b",
+    "response": {
+      "event_id": "evt-001",
+      "action": "observe",
+      "reason": "low_severity"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/events",
+    "status": 400,
+    "request_id": "d3d7f16257e63388489235b105d8a19b",
+    "response": {
+      "error": "bad_json"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/events",
+    "status": 400,
+    "request_id": "5755300ab15b56867e7e80a32c9ff3f2",
+    "response": {
+      "error": "bad_json"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/events",
+    "status": 422,
+    "request_id": "76095660ec926aee8c436e714b040e65",
+    "response": {
+      "error": "invalid_event"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/v1/events",
+    "status": 413,
+    "request_id": "fc964cf6f71505b5cee3a36ab470413d",
+    "response": {
+      "error": "body_too_large"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/v1/events",
+    "status": 405,
+    "request_id": "73d96a35da0017df21fdfeac3a3df10a",
+    "response": {
+      "error": "method_not_allowed"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/unknown",
+    "status": 404,
+    "request_id": "7ab3712c3a2dd55cc9ddc21169555bc9",
+    "response": {
+      "error": "not_found"
+    }
+  }
+]

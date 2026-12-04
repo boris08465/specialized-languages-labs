@@ -1,0 +1,11 @@
+listening 127.0.0.1:8080
+{"time":"2026-12-04T20:32:01.298086963+03:00","level":"INFO","msg":"request","request_id":"ab2d5740e28c1caa5b840d2aa080a344","route":"/healthz","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.299252259+03:00","level":"INFO","msg":"request","request_id":"1261f4412ee30696a1eca9c38f8dc373","route":"/readyz","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.300117383+03:00","level":"INFO","msg":"request","request_id":"ea848dfaf8bbac1f45332291a776e39b","route":"/v1/events","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.30079203+03:00","level":"INFO","msg":"request","request_id":"d3d7f16257e63388489235b105d8a19b","route":"/v1/events","status":400,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.301557005+03:00","level":"INFO","msg":"request","request_id":"5755300ab15b56867e7e80a32c9ff3f2","route":"/v1/events","status":400,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.302142793+03:00","level":"INFO","msg":"request","request_id":"76095660ec926aee8c436e714b040e65","route":"/v1/events","status":422,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.304204055+03:00","level":"INFO","msg":"request","request_id":"fc964cf6f71505b5cee3a36ab470413d","route":"/v1/events","status":413,"duration_ms":1}
+{"time":"2026-12-04T20:32:01.304871699+03:00","level":"INFO","msg":"request","request_id":"73d96a35da0017df21fdfeac3a3df10a","route":"/v1/events","status":405,"duration_ms":0}
+{"time":"2026-12-04T20:32:01.305607056+03:00","level":"INFO","msg":"request","request_id":"7ab3712c3a2dd55cc9ddc21169555bc9","route":"unmatched","status":404,"duration_ms":0}
+ERR_CANCELED
