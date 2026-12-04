@@ -1,0 +1,140 @@
+	example.org/auguard/cmd/artifact-demo		coverage: 0.0% of statements
+ok  	example.org/auguard/cmd/au-guard	(cached)	coverage: 75.0% of statements
+	example.org/auguard/cmd/hash-demo		coverage: 0.0% of statements
+ok  	example.org/auguard/internal/authn	(cached)	coverage: 82.3% of statements
+ok  	example.org/auguard/internal/cli	0.113s	coverage: 63.4% of statements
+ok  	example.org/auguard/internal/config	(cached)	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/control	(cached)	coverage: 73.4% of statements
+ok  	example.org/auguard/internal/events	(cached)	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/httpapi	0.064s	coverage: 73.3% of statements
+ok  	example.org/auguard/internal/pipeline	(cached)	coverage: 94.6% of statements
+ok  	example.org/auguard/internal/policy	0.006s	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/providers	(cached)	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/store	0.021s	coverage: 70.6% of statements
+ok  	example.org/auguard/internal/tools	(cached)	coverage: 85.6% of statements
+example.org/auguard/cmd/artifact-demo/main.go:13:		run			0.0%
+example.org/auguard/cmd/artifact-demo/main.go:39:		main			0.0%
+example.org/auguard/cmd/au-guard/main.go:16:			dupStream		54.5%
+example.org/auguard/cmd/au-guard/main.go:33:			run			75.0%
+example.org/auguard/cmd/au-guard/main.go:71:			main			0.0%
+example.org/auguard/cmd/au-guard/process.go:13:			process			100.0%
+example.org/auguard/cmd/hash-demo/main.go:12:			run			0.0%
+example.org/auguard/cmd/hash-demo/main.go:43:			main			0.0%
+example.org/auguard/internal/authn/authn.go:32:			FromContext		100.0%
+example.org/auguard/internal/authn/authn.go:36:			ValidRole		100.0%
+example.org/auguard/internal/authn/authn.go:37:			validToken		100.0%
+example.org/auguard/internal/authn/authn.go:41:			Middleware		100.0%
+example.org/auguard/internal/authn/tokens.go:25:		inCheckout		100.0%
+example.org/auguard/internal/authn/tokens.go:35:		privateFile		72.2%
+example.org/auguard/internal/authn/tokens.go:61:		LoadTokens		85.2%
+example.org/auguard/internal/authn/tokens.go:97:		InitTokens		74.0%
+example.org/auguard/internal/cli/run.go:19:			Run			92.7%
+example.org/auguard/internal/cli/run.go:76:			reportError		100.0%
+example.org/auguard/internal/cli/run.go:101:			closedDescriptor	100.0%
+example.org/auguard/internal/cli/serve.go:23:			Ingest			0.0%
+example.org/auguard/internal/cli/serve.go:26:			Ping			0.0%
+example.org/auguard/internal/cli/serve.go:28:			runServe		53.4%
+example.org/auguard/internal/cli/token.go:11:			runToken		0.0%
+example.org/auguard/internal/config/config.go:19:		Default			100.0%
+example.org/auguard/internal/config/config.go:29:		Validate		100.0%
+example.org/auguard/internal/control/memory.go:42:		WithActionKey		0.0%
+example.org/auguard/internal/control/memory.go:45:		ActionKey		0.0%
+example.org/auguard/internal/control/memory.go:65:		NewMemory		100.0%
+example.org/auguard/internal/control/memory.go:66:		RandomID		75.0%
+example.org/auguard/internal/control/memory.go:73:		RecordAudit		0.0%
+example.org/auguard/internal/control/memory.go:83:		AuditSnapshot		0.0%
+example.org/auguard/internal/control/memory.go:88:		Reviews			100.0%
+example.org/auguard/internal/control/memory.go:93:		auditLocked		100.0%
+example.org/auguard/internal/control/memory.go:96:		CreateApproval		73.3%
+example.org/auguard/internal/control/memory.go:116:		ConfirmApproval		84.6%
+example.org/auguard/internal/control/memory.go:152:		ConsumeApproval		90.3%
+example.org/auguard/internal/events/errors.go:11:		Error			100.0%
+example.org/auguard/internal/events/errors.go:15:		Unwrap			100.0%
+example.org/auguard/internal/events/event.go:17:		Validate		100.0%
+example.org/auguard/internal/httpapi/json.go:14:		decodeEvent		91.7%
+example.org/auguard/internal/httpapi/server.go:42:		RequestID		100.0%
+example.org/auguard/internal/httpapi/server.go:43:		WriteProblem		100.0%
+example.org/auguard/internal/httpapi/server.go:46:		writeJSON		100.0%
+example.org/auguard/internal/httpapi/server.go:51:		method			100.0%
+example.org/auguard/internal/httpapi/server.go:60:		Handler			92.3%
+example.org/auguard/internal/httpapi/server.go:92:		ingest			68.9%
+example.org/auguard/internal/httpapi/server.go:163:		WriteHeader		75.0%
+example.org/auguard/internal/httpapi/server.go:170:		Write			66.7%
+example.org/auguard/internal/httpapi/server.go:177:		withRequestID		100.0%
+example.org/auguard/internal/httpapi/server.go:201:		safeRoute		66.7%
+example.org/auguard/internal/httpapi/server.go:209:		NewHTTPServer		100.0%
+example.org/auguard/internal/httpapi/tools.go:17:		validApprovalID		100.0%
+example.org/auguard/internal/httpapi/tools.go:24:		decodeRequest		60.0%
+example.org/auguard/internal/httpapi/tools.go:53:		logTool			100.0%
+example.org/auguard/internal/httpapi/tools.go:58:		auditTool		75.0%
+example.org/auguard/internal/httpapi/tools.go:65:		principal		75.0%
+example.org/auguard/internal/httpapi/tools.go:72:		controlError		50.0%
+example.org/auguard/internal/httpapi/tools.go:87:		readTool		78.4%
+example.org/auguard/internal/httpapi/tools.go:143:		createApproval		58.3%
+example.org/auguard/internal/httpapi/tools.go:179:		approvalAction		52.0%
+example.org/auguard/internal/httpapi/tools.go:213:		markReviewed		63.6%
+example.org/auguard/internal/pipeline/jsonl_source.go:30:	Error			100.0%
+example.org/auguard/internal/pipeline/jsonl_source.go:34:	Unwrap			100.0%
+example.org/auguard/internal/pipeline/jsonl_source.go:43:	NewJSONLSource		95.0%
+example.org/auguard/internal/pipeline/jsonl_source.go:75:	Next			96.0%
+example.org/auguard/internal/pipeline/pool.go:19:		Error			0.0%
+example.org/auguard/internal/pipeline/pool.go:20:		Unwrap			100.0%
+example.org/auguard/internal/pipeline/pool.go:42:		Process			93.9%
+example.org/auguard/internal/pipeline/pool.go:253:		nilDependency		100.0%
+example.org/auguard/internal/pipeline/rule_handler.go:12:	Handle			100.0%
+example.org/auguard/internal/pipeline/slice_source.go:16:	NewSliceSource		100.0%
+example.org/auguard/internal/pipeline/slice_source.go:21:	Next			100.0%
+example.org/auguard/internal/policy/policy.go:13:		CanInvoke		100.0%
+example.org/auguard/internal/policy/policy.go:26:		CanRequestApproval	100.0%
+example.org/auguard/internal/policy/policy.go:29:		CanConfirm		100.0%
+example.org/auguard/internal/providers/replay_model.go:10:	NewReplayModel		100.0%
+example.org/auguard/internal/providers/replay_model.go:14:	Complete		100.0%
+example.org/auguard/internal/store/approvals.go:21:		scanApproval		78.6%
+example.org/auguard/internal/store/approvals.go:43:		GetApproval		100.0%
+example.org/auguard/internal/store/approvals.go:46:		approvalTx		100.0%
+example.org/auguard/internal/store/approvals.go:49:		validDigest		75.0%
+example.org/auguard/internal/store/approvals.go:56:		deny			100.0%
+example.org/auguard/internal/store/approvals.go:59:		CreateApproval		63.6%
+example.org/auguard/internal/store/approvals.go:90:		markExpired		100.0%
+example.org/auguard/internal/store/approvals.go:93:		ConfirmApproval		54.1%
+example.org/auguard/internal/store/approvals.go:152:		ExecuteAction		100.0%
+example.org/auguard/internal/store/approvals.go:155:		executeAction		67.2%
+example.org/auguard/internal/store/approvals.go:240:		ConsumeApproval		84.0%
+example.org/auguard/internal/store/store.go:29:			stamp			100.0%
+example.org/auguard/internal/store/store.go:30:			Open			67.6%
+example.org/auguard/internal/store/store.go:75:			Close			100.0%
+example.org/auguard/internal/store/store.go:76:			Ping			0.0%
+example.org/auguard/internal/store/store.go:77:			PingContext		0.0%
+example.org/auguard/internal/store/store.go:78:			migrate			71.4%
+example.org/auguard/internal/store/store.go:109:		validateDecision	75.0%
+example.org/auguard/internal/store/store.go:122:		RecordEvent		82.4%
+example.org/auguard/internal/store/store.go:147:		insertAudit		100.0%
+example.org/auguard/internal/store/store.go:151:		RecordAudit		87.5%
+example.org/auguard/internal/store/store.go:163:		GetEvent		66.7%
+example.org/auguard/internal/store/store.go:177:		GetDecision		70.0%
+example.org/auguard/internal/store/store.go:192:		ListAudit		76.5%
+example.org/auguard/internal/store/store.go:219:		Snapshot		80.0%
+example.org/auguard/internal/tools/artifact_report.go:27:	UpdateHashReport	80.0%
+example.org/auguard/internal/tools/artifact_report.go:54:	WriteReport		100.0%
+example.org/auguard/internal/tools/artifact_report.go:61:	writeReportWith		69.0%
+example.org/auguard/internal/tools/artifacts.go:32:		safeFileError		100.0%
+example.org/auguard/internal/tools/artifacts.go:40:		NewArtifactReader	100.0%
+example.org/auguard/internal/tools/artifacts.go:51:		Close			100.0%
+example.org/auguard/internal/tools/artifacts.go:53:		ValidateArtifactPath	100.0%
+example.org/auguard/internal/tools/artifacts.go:66:		OpenRegular		88.9%
+example.org/auguard/internal/tools/artifacts.go:98:		Read			66.7%
+example.org/auguard/internal/tools/artifacts.go:105:		readArtifactBytes	83.3%
+example.org/auguard/internal/tools/artifacts.go:116:		Read			100.0%
+example.org/auguard/internal/tools/artifacts.go:126:		ReadEntry		80.0%
+example.org/auguard/internal/tools/hash_artifact.go:32:		DefaultHashConfig	100.0%
+example.org/auguard/internal/tools/hash_artifact.go:39:		run			100.0%
+example.org/auguard/internal/tools/hash_artifact.go:47:		NewHashArtifact		100.0%
+example.org/auguard/internal/tools/hash_artifact.go:60:		Write			90.0%
+example.org/auguard/internal/tools/hash_artifact.go:82:		Read			100.0%
+example.org/auguard/internal/tools/hash_artifact.go:95:		Run			80.0%
+example.org/auguard/internal/tools/mark_reviewed.go:18:		DecodeMarkReviewed	100.0%
+example.org/auguard/internal/tools/mark_reviewed.go:28:		HashMarkReviewedArgs	88.9%
+example.org/auguard/internal/tools/stub_tool.go:14:		NewStubTool		100.0%
+example.org/auguard/internal/tools/stub_tool.go:18:		Name			100.0%
+example.org/auguard/internal/tools/stub_tool.go:20:		Run			100.0%
+total:								(statements)		76.0%

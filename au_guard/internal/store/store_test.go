@@ -75,7 +75,7 @@ func TestStoreSQLPayloadDuplicateAndRestart(t *testing.T) {
 	}
 	t.Logf("SQL payload stored as value; event/decision/audit=1/1/1; restart preserved decision; migrations=%d mode=%04o", versions, info.Mode().Perm())
 }
-func TestStoreRollbackAuditTrigger(t *testing.T) {
+func TestEventAndAuditRollbackTogether(t *testing.T) {
 	s, _ := testStore(t)
 	if _, err := s.db.Exec("CREATE TRIGGER fail_audit BEFORE INSERT ON audit BEGIN SELECT RAISE(ABORT,'synthetic audit failure'); END"); err != nil {
 		t.Fatal(err)

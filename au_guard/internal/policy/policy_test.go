@@ -7,21 +7,29 @@ import (
 )
 
 func TestPolicyMatrix(t *testing.T) {
-	for _, role := range []authn.Role{authn.Reader, authn.Operator, authn.Administrator, "owner"} {
-		for _, tool := range []policy.Tool{policy.ReadArtifact, policy.HashArtifact, policy.MarkReviewed, "unknown"} {
-			p := authn.Principal{ActorID: "actor", Role: role}
-			want := authn.ValidRole(role) && (tool == policy.ReadArtifact || (tool == policy.HashArtifact && (role == authn.Operator || role == authn.Administrator)))
-			if got := policy.CanInvoke(p, tool); got != want {
-				t.Fatalf("role=%s tool=%s allow=%t want=%t", role, tool, got, want)
+	rows := []struct {
+		role             authn.Role
+		tool             policy.Tool
+		allowed, request bool
+	}{
+		{authn.Reader, policy.ReadArtifact, true, false}, {authn.Reader, policy.HashArtifact, false, false}, {authn.Reader, policy.MarkReviewed, false, false}, {authn.Reader, "unknown", false, false},
+		{authn.Operator, policy.ReadArtifact, true, false}, {authn.Operator, policy.HashArtifact, true, false}, {authn.Operator, policy.MarkReviewed, false, true}, {authn.Operator, "unknown", false, false},
+		{authn.Administrator, policy.ReadArtifact, true, false}, {authn.Administrator, policy.HashArtifact, true, false}, {authn.Administrator, policy.MarkReviewed, false, false}, {authn.Administrator, "unknown", false, false},
+		{"owner", policy.ReadArtifact, false, false}, {"owner", policy.HashArtifact, false, false}, {"owner", policy.MarkReviewed, false, false}, {"owner", "unknown", false, false},
+	}
+	for _, row := range rows {
+		t.Run(string(row.role)+"/"+string(row.tool), func(t *testing.T) {
+			p := authn.Principal{ActorID: "actor", Role: row.role}
+			if got := policy.CanInvoke(p, row.tool); got != row.allowed {
+				t.Fatal("direct policy mismatch")
 			}
-			if got := policy.CanRequestApproval(p, tool); got != (role == authn.Operator && tool == policy.MarkReviewed) {
-				t.Fatal("request policy mismatch")
+			if got := policy.CanRequestApproval(p, row.tool); got != row.request {
+				t.Fatal("approval policy mismatch")
 			}
-			if got := policy.CanConfirm(p); got != (role == authn.Administrator) {
+			if got := policy.CanConfirm(p); got != (row.role == authn.Administrator) {
 				t.Fatal("confirm policy mismatch")
 			}
-			t.Logf("role=%s tool=%s direct=%t request_approval=%t", role, tool, want, policy.CanRequestApproval(p, tool))
-		}
+		})
 	}
 	if policy.CanInvoke(authn.Principal{}, policy.ReadArtifact) {
 		t.Fatal("missing actor allowed")
