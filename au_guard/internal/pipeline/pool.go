@@ -3,7 +3,6 @@ package pipeline
 import (
 	"context"
 	"errors"
-	"fmt"
 	"io"
 	"reflect"
 	"sync"
@@ -13,6 +12,12 @@ import (
 )
 
 var ErrInvalidPool = errors.New("invalid pool configuration")
+
+// ProcessError carries the first observed cause, before cleanup cancellation.
+type ProcessError struct{ Cause error }
+
+func (e *ProcessError) Error() string { return "process: " + e.Cause.Error() }
+func (e *ProcessError) Unwrap() error { return e.Cause }
 
 type job struct {
 	index int
@@ -240,7 +245,7 @@ func Process(parent context.Context, src EventSource, handler EventHandler,
 		stats.Failed = 1
 	}
 	if primary != nil {
-		return stats, fmt.Errorf("process: %w", primary)
+		return stats, &ProcessError{Cause: primary}
 	}
 	return stats, nil
 }

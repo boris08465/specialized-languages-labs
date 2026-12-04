@@ -1,0 +1,24 @@
+File: pipeline.test
+Build ID: 2a5a3b7e6ddd492c7adfabbde329fd5a51839c33
+Type: delay
+Time: 2026-12-04 19:49:50 MSK
+Showing nodes accounting for 2081.87ms, 100% of 2081.87ms total
+      flat  flat%   sum%        cum   cum%
+ 1189.46ms 57.13% 57.13%  1189.46ms 57.13%  runtime.chanrecv1
+  594.81ms 28.57% 85.71%   594.81ms 28.57%  runtime.selectgo
+  297.60ms 14.29%   100%   297.60ms 14.29%  sync.(*WaitGroup).Wait
+         0     0%   100%   297.57ms 14.29%  example.org/auguard/internal/pipeline.Process
+         0     0%   100%   297.24ms 14.28%  example.org/auguard/internal/pipeline.Process.func2
+         0     0%   100%   891.66ms 42.83%  example.org/auguard/internal/pipeline.Process.func3
+         0     0%   100%   297.60ms 14.29%  example.org/auguard/internal/pipeline.Process.func4
+         0     0%   100%   297.57ms 14.29%  example.org/auguard/internal/pipeline_test.TestPoolCancellationDeadline
+         0     0%   100%   891.66ms 42.83%  example.org/auguard/internal/pipeline_test.TestPoolCancellationDeadline.func1
+         0     0%   100%   891.66ms 42.83%  example.org/auguard/internal/pipeline_test.handlerFunc.Handle
+         0     0%   100%   297.80ms 14.30%  main.main
+         0     0%   100%   297.80ms 14.30%  runtime.main
+         0     0%   100%   297.80ms 14.30%  testing.(*M).Run
+         0     0%   100%   297.80ms 14.30%  testing.(*T).Run
+         0     0%   100%   297.57ms 14.29%  testing.(*T).Run.gowrap1
+         0     0%   100%   297.80ms 14.30%  testing.runTests
+         0     0%   100%   297.80ms 14.30%  testing.runTests.func1
+         0     0%   100%   595.37ms 28.60%  testing.tRunner

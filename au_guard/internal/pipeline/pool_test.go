@@ -357,3 +357,100 @@ func TestPoolValidationSource(t *testing.T) {
 	}
 	t.Logf("validation source: %+v; errors.Is(ErrRejected)=true; field=%s", s, fieldErr.Field)
 }
+
+func TestPoolStress500(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	count := 0
+	s, e := pipeline.Process(ctx, pipeline.NewSliceSource(poolEvents(500)), pipeline.RuleHandler{}, 8, 1, func(d events.Decision) error {
+		want := fmt.Sprintf("e%04d", count)
+		if d.EventID != want {
+			return fmt.Errorf("order: got %s want %s", d.EventID, want)
+		}
+		count++
+		return nil
+	})
+	if e != nil || s.Read != 500 || s.Succeeded != 500 || s.Failed != 0 || s.Rejected != 0 || s.MaxActive > 8 || count != 500 {
+		t.Fatalf("%+v %v count=%d", s, e, count)
+	}
+	t.Logf("workers=8 queue=1 events=500: %+v", s)
+}
+
+func TestPoolPreCanceled100(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	start := time.Now()
+	var calls atomic.Int64
+	source := sourceFunc(func(context.Context) (events.Event, error) { calls.Add(1); return events.Event{}, io.EOF })
+	handler := handlerFunc(func(context.Context, events.Event) (events.Decision, error) {
+		calls.Add(1)
+		return events.Decision{}, nil
+	})
+	for i := 0; i < 100; i++ {
+		s, e := pipeline.Process(ctx, source, handler, 8, 1, func(events.Decision) error { calls.Add(1); return nil })
+		if !errors.Is(e, context.Canceled) || s != (pipeline.Stats{}) {
+			t.Fatalf("iteration %d: %+v %v", i, s, e)
+		}
+	}
+	if calls.Load() != 0 || time.Since(start) > time.Second {
+		t.Fatalf("calls=%d elapsed=%s", calls.Load(), time.Since(start))
+	}
+	t.Log("100 pre-canceled calls: no source/handler/emit executed")
+}
+
+func TestPoolJoinsWorkers(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	started := make(chan struct{}, 4)
+	exited := make(chan struct{}, 4)
+	handler := handlerFunc(func(ctx context.Context, e events.Event) (events.Decision, error) {
+		started <- struct{}{}
+		defer func() { exited <- struct{}{} }()
+		<-ctx.Done()
+		return events.Decision{}, ctx.Err()
+	})
+	done := make(chan poolOutcome, 1)
+	go func() {
+		s, e := pipeline.Process(ctx, pipeline.NewSliceSource(poolEvents(20)), handler, 4, 1, func(events.Decision) error { return nil })
+		done <- poolOutcome{s, e}
+	}()
+	for i := 0; i < 4; i++ {
+		awaitSignal(t, started)
+	}
+	cancel()
+	r := awaitPool(t, done)
+	if !errors.Is(r.err, context.Canceled) {
+		t.Fatal(r.err)
+	}
+	if len(exited) != 4 {
+		t.Fatalf("Process returned before all workers exited: %d/4", len(exited))
+	}
+	t.Log("Process returned only after all 4 managed handlers exited")
+}
+
+func TestPoolKeepsPrimaryBeforeCleanupCancellation(t *testing.T) {
+	ctx, cancel := context.WithTimeout(context.Background(), time.Second)
+	defer cancel()
+	cause := errors.New("primary sink failure before cleanup cancellation")
+	started := make(chan struct{})
+	handler := handlerFunc(func(ctx context.Context, e events.Event) (events.Decision, error) {
+		if e.ID == "e0000" {
+			select {
+			case <-started:
+			case <-ctx.Done():
+				return events.Decision{}, ctx.Err()
+			}
+			return (pipeline.RuleHandler{}).Handle(ctx, e)
+		}
+		if e.ID == "e0001" {
+			close(started)
+		}
+		<-ctx.Done()
+		cancel()
+		return events.Decision{}, ctx.Err()
+	})
+	s, e := pipeline.Process(ctx, pipeline.NewSliceSource(poolEvents(10)), handler, 2, 1, func(events.Decision) error { return cause })
+	if !errors.Is(e, cause) || s.Failed != 1 {
+		t.Fatalf("primary cause replaced by cleanup cancellation: %+v %v", s, e)
+	}
+}

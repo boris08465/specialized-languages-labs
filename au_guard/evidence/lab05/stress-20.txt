@@ -1,0 +1,62 @@
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.01s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.01s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStress500 (0.00s)
+PASS
+ok  	example.org/auguard/internal/pipeline	1.103s

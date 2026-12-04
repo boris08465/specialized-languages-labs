@@ -1,0 +1,36 @@
+panic: test timed out after 2s
+	running tests:
+		TestPoolCancellationDeadline (4s)
+
+goroutine 13 [running]:
+testing.(*M).startAlarm.func1()
+	/usr/lib/golang/src/testing/testing.go:2961 +0x34a
+created by time.goFunc
+	/usr/lib/golang/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x2f496cd7c008, {0x5d592c?, 0x2f496cd71aa0?}, 0x7b3378)
+	/usr/lib/golang/src/testing/testing.go:2268 +0x4f2
+testing.runTests.func1(0x2f496cd7c008)
+	/usr/lib/golang/src/testing/testing.go:2744 +0x37
+testing.tRunner(0x2f496cd7c008, 0x2f496cd71bc8)
+	/usr/lib/golang/src/testing/testing.go:2195 +0xea
+testing.runTests({0x5d2553, 0x13}, {0x5d8e8d, 0x25}, 0x2f496ccd80c0, {0x7d42a8, 0x1e, 0x1e}, {0xc2bcd9aac3e6d50d, 0x7738718c, ...})
+	/usr/lib/golang/src/testing/testing.go:2742 +0x510
+testing.(*M).Run(0x2f496cd44140)
+	/usr/lib/golang/src/testing/testing.go:2602 +0x6af
+main.main()
+	_testmain.go:106 +0x9b
+
+goroutine 7 [select]:
+example.org/auguard/internal/pipeline.Process({0x7b2d78, 0x2f496cd2c310}, {0x7b1ef8, 0x2f496ccf4200}, {0x7b1f18, 0x2f496ccea410}, 0x3, 0x2, 0x7b34c8)
+	/home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:186 +0x88f
+example.org/auguard/internal/pipeline_test.TestPoolCancellationDeadline(0x2f496cd7c248)
+	/home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool_test.go:264 +0x205
+testing.tRunner(0x2f496cd7c248, 0x7b3378)
+	/usr/lib/golang/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/usr/lib/golang/src/testing/testing.go:2260 +0x4d4
+FAIL	example.org/auguard/internal/pipeline	3.974s
+FAIL
+deadlock test exit=1

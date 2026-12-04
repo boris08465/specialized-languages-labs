@@ -155,3 +155,80 @@ func TestRunContextCodes(t *testing.T) {
 }
 
 var _ io.Reader = failedReader{}
+
+type borrowedReader struct {
+	io.Reader
+	closed bool
+}
+
+func (r *borrowedReader) Close() error { r.closed = true; return nil }
+
+type borrowedWriter struct {
+	bytes.Buffer
+	closed bool
+}
+
+func (w *borrowedWriter) Close() error { w.closed = true; return nil }
+
+func TestRunBorrowedStreamsNotClosed(t *testing.T) {
+	in := &borrowedReader{Reader: strings.NewReader(inputOne)}
+	out, diag := &borrowedWriter{}, &borrowedWriter{}
+	if code := cli.Run(context.Background(), []string{"ingest"}, in, out, diag); code != 0 {
+		t.Fatal(code)
+	}
+	if in.closed || out.closed || diag.closed {
+		t.Fatal("Run closed a borrowed stream")
+	}
+	t.Log("borrowed stdin/stdout/stderr remain open")
+}
+
+type contextReader struct {
+	ctx     context.Context
+	started chan struct{}
+}
+
+func (r *contextReader) Read([]byte) (int, error) {
+	close(r.started)
+	<-r.ctx.Done()
+	return 0, r.ctx.Err()
+}
+
+func TestRunContextDuringRead(t *testing.T) {
+	for _, deadline := range []bool{false, true} {
+		name := "cancel"
+		if deadline {
+			name = "deadline"
+		}
+		t.Run(name, func(t *testing.T) {
+			duration := time.Second
+			if deadline {
+				duration = 100 * time.Millisecond
+			}
+			ctx, cancel := context.WithTimeout(context.Background(), duration)
+			defer cancel()
+			reader := &contextReader{ctx: ctx, started: make(chan struct{})}
+			var out, diag bytes.Buffer
+			done := make(chan int, 1)
+			go func() { done <- cli.Run(ctx, []string{"ingest"}, reader, &out, &diag) }()
+			select {
+			case <-reader.started:
+			case <-time.After(time.Second):
+				t.Fatal("reader not started")
+			}
+			want := 5
+			if !deadline {
+				cancel()
+				want = 130
+			}
+			select {
+			case code := <-done:
+				if code != want || out.Len() != 0 {
+					t.Fatalf("code=%d want=%d stdout=%q stderr=%q", code, want, out.String(), diag.String())
+				}
+				t.Logf("blocked cooperative read: exit=%d", code)
+			case <-time.After(time.Second):
+				t.Fatal("Run did not return after context completion")
+			}
+		})
+	}
+}

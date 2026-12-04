@@ -1,0 +1,67 @@
+==================
+WARNING: DATA RACE
+Read at 0x00c000018568 by goroutine 12:
+  example.org/auguard/internal/pipeline.Process.func3()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:141 +0x2d5
+
+Previous write at 0x00c000018568 by goroutine 10:
+  example.org/auguard/internal/pipeline.Process.func3()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:141 +0x2ed
+
+Goroutine 12 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:122 +0xa06
+  example.org/auguard/internal/pipeline_test.TestPoolStats()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool_test.go:64 +0x228
+  testing.tRunner()
+      /usr/lib/golang/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /usr/lib/golang/src/testing/testing.go:2260 +0x38
+
+Goroutine 10 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:122 +0xa06
+  example.org/auguard/internal/pipeline_test.TestPoolStats()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool_test.go:64 +0x228
+  testing.tRunner()
+      /usr/lib/golang/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /usr/lib/golang/src/testing/testing.go:2260 +0x38
+==================
+==================
+WARNING: DATA RACE
+Write at 0x00c000018568 by goroutine 13:
+  example.org/auguard/internal/pipeline.Process.func3()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:141 +0x2ed
+
+Previous write at 0x00c000018568 by goroutine 11:
+  example.org/auguard/internal/pipeline.Process.func3()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:141 +0x2ed
+
+Goroutine 13 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:122 +0xa06
+  example.org/auguard/internal/pipeline_test.TestPoolStats()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool_test.go:64 +0x228
+  testing.tRunner()
+      /usr/lib/golang/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /usr/lib/golang/src/testing/testing.go:2260 +0x38
+
+Goroutine 11 (finished) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool.go:122 +0xa06
+  example.org/auguard/internal/pipeline_test.TestPoolStats()
+      /home/student/go-course/lab05-experiments.AkrBkd/internal/pipeline/pool_test.go:64 +0x228
+  testing.tRunner()
+      /usr/lib/golang/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      /usr/lib/golang/src/testing/testing.go:2260 +0x38
+==================
+--- FAIL: TestPoolStats (0.00s)
+    pool_test.go:74: workers=4 queue=2 stats={Read:10 Succeeded:10 Rejected:0 Failed:0 MaxActive:1}
+    testing.go:1867: race detected during execution of test
+FAIL
+FAIL	example.org/auguard/internal/pipeline	0.021s
+FAIL
+race test exit=1

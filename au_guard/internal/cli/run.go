@@ -60,7 +60,8 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 }
 
 func reportError(ctx context.Context, err error, errOut io.Writer) int {
-	if ctx.Err() != nil {
+	var processErr *pipeline.ProcessError
+	if ctx.Err() != nil && !errors.As(err, &processErr) {
 		err = ctx.Err()
 	}
 	code, diagnostic := 4, "ERR_IO"

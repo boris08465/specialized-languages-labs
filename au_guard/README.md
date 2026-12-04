@@ -71,3 +71,7 @@ cat testdata/events.jsonl | ./bin/au-guard ingest --input - --workers 4 --queue 
 ## Лабораторная работа 4
 
 С версии lab04 ingest использует ограниченный пул workers и queue. Один координатор выдаёт JSONL в порядке входа; stderr содержит строку read/succeeded/rejected/failed/max_active. Незавершённое окно, включая reorder map, ограничено workers+queue. Подробности и негативный эксперимент: reports/lab04.md, evidence/lab04/.
+
+## Лабораторная работа 5
+
+С версии lab05 проверка включает CGO_ENABLED=1 go test -race. Bootstrap на Linux управляет pollable-дубликатами stdin/stdout и завершает CLI после SIGINT/SIGTERM. Заимствованные потоки cli.Run не закрываются. Обязательный стресс-тест: 8 workers, queue 1, 500 событий, -count=20. Отчёт и реальные process/race/deadlock-журналы находятся в reports/lab05.md и evidence/lab05/.
