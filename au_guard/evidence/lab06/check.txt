@@ -1,0 +1,401 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.038s
+ok  	example.org/auguard/internal/cli	0.115s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/events	0.006s
+ok  	example.org/auguard/internal/pipeline	0.117s
+ok  	example.org/auguard/internal/providers	0.003s
+ok  	example.org/auguard/internal/tools	0.008s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+=== RUN   TestProcessReplaceableHandler
+    main_test.go:34: {"event_id":"demo_1","action":"observe","reason":"test_rule"}
+--- PASS: TestProcessReplaceableHandler (0.00s)
+=== RUN   TestProcessEmptySource
+--- PASS: TestProcessEmptySource (0.00s)
+=== RUN   TestProcessReadError
+--- PASS: TestProcessReadError (0.00s)
+=== RUN   TestProcessWrappedEOF
+--- PASS: TestProcessWrappedEOF (0.00s)
+=== RUN   TestProcessCanceled
+--- PASS: TestProcessCanceled (0.00s)
+=== RUN   TestProcessInvalidEventKeepsEarlierDecision
+--- PASS: TestProcessInvalidEventKeepsEarlierDecision (0.00s)
+=== RUN   TestProcessWriteError
+--- PASS: TestProcessWriteError (0.00s)
+=== RUN   TestShutdownChild
+--- PASS: TestShutdownChild (0.00s)
+=== RUN   TestShutdownBlockedStdin
+=== RUN   TestShutdownBlockedStdin/interrupt
+    shutdown_linux_test.go:127: signal=interrupt exit=130 wait=10.956735ms
+=== RUN   TestShutdownBlockedStdin/terminated
+    shutdown_linux_test.go:127: signal=terminated exit=130 wait=27.267631ms
+--- PASS: TestShutdownBlockedStdin (0.09s)
+    --- PASS: TestShutdownBlockedStdin/interrupt (0.03s)
+    --- PASS: TestShutdownBlockedStdin/terminated (0.05s)
+=== RUN   TestShutdownBlockedStdout
+    shutdown_linux_test.go:196: stdout capacity=4096 queued=4096 free=0 next_JSONL_bytes=64: next atomic write cannot fit
+    shutdown_linux_test.go:197: signal=interrupt exit=130 wait=1.728664ms
+--- PASS: TestShutdownBlockedStdout (0.02s)
+PASS
+ok  	example.org/auguard/cmd/au-guard	1.501s
+=== RUN   TestClosedDescriptorAfterSignalIsCancellation
+--- PASS: TestClosedDescriptorAfterSignalIsCancellation (0.00s)
+=== RUN   TestRunSuccess
+--- PASS: TestRunSuccess (0.00s)
+=== RUN   TestRunEmpty
+--- PASS: TestRunEmpty (0.00s)
+=== RUN   TestRunArguments
+=== RUN   TestRunArguments/#00
+=== RUN   TestRunArguments/serve
+=== RUN   TestRunArguments/ingest_--unknown
+=== RUN   TestRunArguments/ingest_--input
+=== RUN   TestRunArguments/ingest_--workers_zero
+=== RUN   TestRunArguments/ingest_--workers_0
+=== RUN   TestRunArguments/ingest_--workers_17
+=== RUN   TestRunArguments/ingest_--queue_0
+=== RUN   TestRunArguments/ingest_--queue_65
+=== RUN   TestRunArguments/ingest_--max-events_0
+=== RUN   TestRunArguments/ingest_--max-events_1001
+=== RUN   TestRunArguments/ingest_--timeout_0s
+=== RUN   TestRunArguments/ingest_--timeout_-1s
+=== RUN   TestRunArguments/ingest_--timeout_99ms
+=== RUN   TestRunArguments/ingest_--timeout_bad
+=== RUN   TestRunArguments/ingest_extra
+--- PASS: TestRunArguments (0.00s)
+    --- PASS: TestRunArguments/#00 (0.00s)
+    --- PASS: TestRunArguments/serve (0.00s)
+    --- PASS: TestRunArguments/ingest_--unknown (0.00s)
+    --- PASS: TestRunArguments/ingest_--input (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_zero (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_17 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_65 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_1001 (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_0s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_-1s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_99ms (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_bad (0.00s)
+    --- PASS: TestRunArguments/ingest_extra (0.00s)
+=== RUN   TestRunBadData
+--- PASS: TestRunBadData (0.00s)
+=== RUN   TestRunLineBoundary
+    run_test.go:84: record bytes=65536 exit=0
+    run_test.go:84: record bytes=65537 exit=3
+--- PASS: TestRunLineBoundary (0.00s)
+=== RUN   TestRunPartialOutput
+--- PASS: TestRunPartialOutput (0.00s)
+=== RUN   TestRunMaxEvents
+--- PASS: TestRunMaxEvents (0.00s)
+=== RUN   TestRunFile
+--- PASS: TestRunFile (0.00s)
+=== RUN   TestRunIOErrors
+--- PASS: TestRunIOErrors (0.00s)
+=== RUN   TestRunContextCodes
+--- PASS: TestRunContextCodes (0.00s)
+=== RUN   TestRunBorrowedStreamsNotClosed
+    run_test.go:182: borrowed stdin/stdout/stderr remain open
+--- PASS: TestRunBorrowedStreamsNotClosed (0.00s)
+=== RUN   TestRunContextDuringRead
+=== RUN   TestRunContextDuringRead/cancel
+    run_test.go:228: blocked cooperative read: exit=130
+=== RUN   TestRunContextDuringRead/deadline
+    run_test.go:228: blocked cooperative read: exit=5
+--- PASS: TestRunContextDuringRead (0.10s)
+    --- PASS: TestRunContextDuringRead/cancel (0.00s)
+    --- PASS: TestRunContextDuringRead/deadline (0.10s)
+PASS
+ok  	example.org/auguard/internal/cli	1.133s
+=== RUN   TestDefault
+--- PASS: TestDefault (0.00s)
+=== RUN   TestConfigBoundaries
+=== RUN   TestConfigBoundaries/workers_1
+=== RUN   TestConfigBoundaries/workers_16
+=== RUN   TestConfigBoundaries/workers_0
+=== RUN   TestConfigBoundaries/workers_17
+=== RUN   TestConfigBoundaries/queue_1
+=== RUN   TestConfigBoundaries/queue_64
+=== RUN   TestConfigBoundaries/queue_0
+=== RUN   TestConfigBoundaries/queue_65
+=== RUN   TestConfigBoundaries/max_line_bytes_128
+=== RUN   TestConfigBoundaries/max_line_bytes_65536
+=== RUN   TestConfigBoundaries/max_line_bytes_127
+=== RUN   TestConfigBoundaries/max_line_bytes_65537
+=== RUN   TestConfigBoundaries/max_events_1
+=== RUN   TestConfigBoundaries/max_events_1000
+=== RUN   TestConfigBoundaries/max_events_0
+=== RUN   TestConfigBoundaries/max_events_1001
+=== RUN   TestConfigBoundaries/timeout_99ms
+=== RUN   TestConfigBoundaries/timeout_100ms
+=== RUN   TestConfigBoundaries/timeout_30s
+=== RUN   TestConfigBoundaries/timeout_30.000000001s
+--- PASS: TestConfigBoundaries (0.00s)
+    --- PASS: TestConfigBoundaries/workers_1 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_16 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_0 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_17 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_1 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_64 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_0 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_65 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_128 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_65536 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_127 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_65537 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1000 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_0 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1001 (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_99ms (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_100ms (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_30s (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_30.000000001s (0.00s)
+PASS
+ok  	example.org/auguard/internal/config	1.013s
+=== RUN   TestEventValidate
+=== RUN   TestEventValidate/id_empty
+=== RUN   TestEventValidate/id_one
+=== RUN   TestEventValidate/id_64
+=== RUN   TestEventValidate/id_65
+=== RUN   TestEventValidate/id_space
+=== RUN   TestEventValidate/id_cyrillic
+=== RUN   TestEventValidate/id_allowed_ascii
+=== RUN   TestEventValidate/kind_auth
+=== RUN   TestEventValidate/kind_file
+=== RUN   TestEventValidate/kind_process
+=== RUN   TestEventValidate/kind_unknown
+=== RUN   TestEventValidate/severity_0
+=== RUN   TestEventValidate/severity_10
+=== RUN   TestEventValidate/severity_minus_1
+=== RUN   TestEventValidate/severity_11
+=== RUN   TestEventValidate/message_empty
+=== RUN   TestEventValidate/message_ascii_4096
+=== RUN   TestEventValidate/message_ascii_4097
+=== RUN   TestEventValidate/message_cyrillic_2048
+=== RUN   TestEventValidate/message_cyrillic_2049
+=== RUN   TestEventValidate/message_invalid_utf8
+=== RUN   TestEventValidate/artifact_empty
+=== RUN   TestEventValidate/artifact_relative
+=== RUN   TestEventValidate/artifact_256
+=== RUN   TestEventValidate/artifact_257
+=== RUN   TestEventValidate/artifact_absolute
+=== RUN   TestEventValidate/artifact_dotdot
+=== RUN   TestEventValidate/artifact_parent
+=== RUN   TestEventValidate/artifact_middle_parent
+=== RUN   TestEventValidate/artifact_backslash
+=== RUN   TestEventValidate/artifact_nul
+=== RUN   TestEventValidate/artifact_dots_in_name
+--- PASS: TestEventValidate (0.01s)
+    --- PASS: TestEventValidate/id_empty (0.00s)
+    --- PASS: TestEventValidate/id_one (0.00s)
+    --- PASS: TestEventValidate/id_64 (0.00s)
+    --- PASS: TestEventValidate/id_65 (0.00s)
+    --- PASS: TestEventValidate/id_space (0.00s)
+    --- PASS: TestEventValidate/id_cyrillic (0.00s)
+    --- PASS: TestEventValidate/id_allowed_ascii (0.00s)
+    --- PASS: TestEventValidate/kind_auth (0.00s)
+    --- PASS: TestEventValidate/kind_file (0.00s)
+    --- PASS: TestEventValidate/kind_process (0.00s)
+    --- PASS: TestEventValidate/kind_unknown (0.00s)
+    --- PASS: TestEventValidate/severity_0 (0.00s)
+    --- PASS: TestEventValidate/severity_10 (0.00s)
+    --- PASS: TestEventValidate/severity_minus_1 (0.00s)
+    --- PASS: TestEventValidate/severity_11 (0.00s)
+    --- PASS: TestEventValidate/message_empty (0.00s)
+    --- PASS: TestEventValidate/message_ascii_4096 (0.00s)
+    --- PASS: TestEventValidate/message_ascii_4097 (0.00s)
+    --- PASS: TestEventValidate/message_cyrillic_2048 (0.00s)
+    --- PASS: TestEventValidate/message_cyrillic_2049 (0.00s)
+    --- PASS: TestEventValidate/message_invalid_utf8 (0.00s)
+    --- PASS: TestEventValidate/artifact_empty (0.00s)
+    --- PASS: TestEventValidate/artifact_relative (0.00s)
+    --- PASS: TestEventValidate/artifact_256 (0.00s)
+    --- PASS: TestEventValidate/artifact_257 (0.00s)
+    --- PASS: TestEventValidate/artifact_absolute (0.00s)
+    --- PASS: TestEventValidate/artifact_dotdot (0.00s)
+    --- PASS: TestEventValidate/artifact_parent (0.00s)
+    --- PASS: TestEventValidate/artifact_middle_parent (0.00s)
+    --- PASS: TestEventValidate/artifact_backslash (0.00s)
+    --- PASS: TestEventValidate/artifact_nul (0.00s)
+    --- PASS: TestEventValidate/artifact_dots_in_name (0.00s)
+=== RUN   TestEventValidationOrder
+--- PASS: TestEventValidationOrder (0.00s)
+=== RUN   TestValidationErrorDoesNotExposeMessage
+    event_test.go:120: error contains only the field: invalid event field: severity
+--- PASS: TestValidationErrorDoesNotExposeMessage (0.00s)
+PASS
+ok  	example.org/auguard/internal/events	1.220s
+=== RUN   TestJSONLSourceStrict
+=== RUN   TestJSONLSourceStrict/empty
+=== RUN   TestJSONLSourceStrict/blank
+=== RUN   TestJSONLSourceStrict/whitespace
+=== RUN   TestJSONLSourceStrict/malformed
+=== RUN   TestJSONLSourceStrict/unknown_field
+=== RUN   TestJSONLSourceStrict/two_objects
+=== RUN   TestJSONLSourceStrict/trailing_garbage
+=== RUN   TestJSONLSourceStrict/invalid_event
+--- PASS: TestJSONLSourceStrict (0.01s)
+    --- PASS: TestJSONLSourceStrict/empty (0.00s)
+    --- PASS: TestJSONLSourceStrict/blank (0.00s)
+    --- PASS: TestJSONLSourceStrict/whitespace (0.00s)
+    --- PASS: TestJSONLSourceStrict/malformed (0.00s)
+    --- PASS: TestJSONLSourceStrict/unknown_field (0.00s)
+    --- PASS: TestJSONLSourceStrict/two_objects (0.00s)
+    --- PASS: TestJSONLSourceStrict/trailing_garbage (0.00s)
+    --- PASS: TestJSONLSourceStrict/invalid_event (0.00s)
+=== RUN   TestJSONLLineBoundary
+=== RUN   TestJSONLLineBoundary/EOF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/EOF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+=== RUN   TestJSONLLineBoundary/LF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/LF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+=== RUN   TestJSONLLineBoundary/CRLF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/CRLF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+--- PASS: TestJSONLLineBoundary (0.03s)
+    --- PASS: TestJSONLLineBoundary/EOF/65536 (0.01s)
+    --- PASS: TestJSONLLineBoundary/EOF/65537 (0.00s)
+    --- PASS: TestJSONLLineBoundary/LF/65536 (0.01s)
+    --- PASS: TestJSONLLineBoundary/LF/65537 (0.00s)
+    --- PASS: TestJSONLLineBoundary/CRLF/65536 (0.01s)
+    --- PASS: TestJSONLLineBoundary/CRLF/65537 (0.00s)
+=== RUN   TestJSONLSourceLastLineAndCRLF
+--- PASS: TestJSONLSourceLastLineAndCRLF (0.00s)
+=== RUN   TestJSONLSourceMaxEvents
+--- PASS: TestJSONLSourceMaxEvents (0.06s)
+=== RUN   TestJSONLSourceCancellationDoesNotRead
+--- PASS: TestJSONLSourceCancellationDoesNotRead (0.00s)
+=== RUN   TestJSONLSourceStreaming
+--- PASS: TestJSONLSourceStreaming (0.00s)
+=== RUN   TestJSONLSourceSafeError
+--- PASS: TestJSONLSourceSafeError (0.00s)
+=== RUN   TestPoolStats
+    pool_test.go:74: workers=4 queue=2 stats={Read:10 Succeeded:10 Rejected:0 Failed:0 MaxActive:1}
+--- PASS: TestPoolStats (0.00s)
+=== RUN   TestPoolInvalidArguments
+--- PASS: TestPoolInvalidArguments (0.00s)
+=== RUN   TestPoolBackpressure
+    pool_test.go:156: index 0 blocked: successful Next=5; in-flight <= workers+queue=5; ordered output=12
+--- PASS: TestPoolBackpressure (0.00s)
+=== RUN   TestPoolReverseCompletion
+    pool_test.go:206: completion: 2,1,0; emission: [e0000 e0001 e0002]; MaxActive=3
+--- PASS: TestPoolReverseCompletion (0.00s)
+=== RUN   TestPoolCanceledBeforeStart
+--- PASS: TestPoolCanceledBeforeStart (0.00s)
+=== RUN   TestPoolCancellationWhileBackpressured
+--- PASS: TestPoolCancellationWhileBackpressured (0.00s)
+=== RUN   TestPoolCancellationDeadline
+    pool_test.go:268: deadline=100ms returned=101.013391ms active_after_return=0
+--- PASS: TestPoolCancellationDeadline (0.10s)
+=== RUN   TestPoolSinkFailure
+    pool_test.go:286: sink failed: {Read:5 Succeeded:1 Rejected:0 Failed:1 MaxActive:1}; emit calls=2
+--- PASS: TestPoolSinkFailure (0.00s)
+=== RUN   TestPoolSourceErrors
+=== RUN   TestPoolSourceErrors/rejected
+    pool_test.go:314: source rejected: {Read:1 Succeeded:0 Rejected:1 Failed:0 MaxActive:0}
+=== RUN   TestPoolSourceErrors/json
+    pool_test.go:314: source json: {Read:1 Succeeded:0 Rejected:0 Failed:1 MaxActive:0}
+=== RUN   TestPoolSourceErrors/io
+    pool_test.go:314: source io: {Read:1 Succeeded:0 Rejected:0 Failed:1 MaxActive:0}
+--- PASS: TestPoolSourceErrors (0.00s)
+    --- PASS: TestPoolSourceErrors/rejected (0.00s)
+    --- PASS: TestPoolSourceErrors/json (0.00s)
+    --- PASS: TestPoolSourceErrors/io (0.00s)
+=== RUN   TestPoolHandlerFailure
+--- PASS: TestPoolHandlerFailure (0.00s)
+=== RUN   TestPoolHandlerCancelsCaller
+--- PASS: TestPoolHandlerCancelsCaller (0.00s)
+=== RUN   TestPoolValidationSource
+    pool_test.go:358: validation source: {Read:1 Succeeded:0 Rejected:1 Failed:0 MaxActive:0}; errors.Is(ErrRejected)=true; field=severity
+--- PASS: TestPoolValidationSource (0.00s)
+=== RUN   TestPoolStress500
+    pool_test.go:376: workers=8 queue=1 events=500: {Read:500 Succeeded:500 Rejected:0 Failed:0 MaxActive:2}
+--- PASS: TestPoolStress500 (0.01s)
+=== RUN   TestPoolPreCanceled100
+    pool_test.go:398: 100 pre-canceled calls: no source/handler/emit executed
+--- PASS: TestPoolPreCanceled100 (0.00s)
+=== RUN   TestPoolJoinsWorkers
+    pool_test.go:428: Process returned only after all 4 managed handlers exited
+--- PASS: TestPoolJoinsWorkers (0.00s)
+=== RUN   TestPoolKeepsPrimaryBeforeCleanupCancellation
+--- PASS: TestPoolKeepsPrimaryBeforeCleanupCancellation (0.00s)
+=== RUN   TestRuleHandlerThreshold
+=== RUN   TestRuleHandlerThreshold/severity_2
+    rule_handler_test.go:33: severity=2 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_6
+    rule_handler_test.go:33: severity=6 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_7
+    rule_handler_test.go:33: severity=7 -> review/high_severity
+=== RUN   TestRuleHandlerThreshold/severity_9
+    rule_handler_test.go:33: severity=9 -> review/high_severity
+--- PASS: TestRuleHandlerThreshold (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_2 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_6 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_7 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_9 (0.00s)
+=== RUN   TestRuleHandlerInvalidEvent
+    rule_handler_test.go:57: error text: handle event: invalid event field: severity
+    rule_handler_test.go:58: errors.Is(ErrInvalidEvent)=true; errors.As(ValidationError)=true
+--- PASS: TestRuleHandlerInvalidEvent (0.00s)
+=== RUN   TestRuleHandlerContext
+=== RUN   TestRuleHandlerContext/canceled
+=== RUN   TestRuleHandlerContext/deadline
+--- PASS: TestRuleHandlerContext (0.00s)
+    --- PASS: TestRuleHandlerContext/canceled (0.00s)
+    --- PASS: TestRuleHandlerContext/deadline (0.00s)
+=== RUN   TestSliceSourceOrderAndEOF
+    slice_source_test.go:29: demo_1, demo_2, EOF, EOF
+--- PASS: TestSliceSourceOrderAndEOF (0.00s)
+=== RUN   TestSliceSourceOwnsInput
+--- PASS: TestSliceSourceOwnsInput (0.00s)
+=== RUN   TestSliceSourceContextDoesNotConsume
+=== RUN   TestSliceSourceContextDoesNotConsume/canceled
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+=== RUN   TestSliceSourceContextDoesNotConsume/deadline
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+--- PASS: TestSliceSourceContextDoesNotConsume (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/canceled (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/deadline (0.00s)
+=== RUN   TestSliceSourceEmpty
+--- PASS: TestSliceSourceEmpty (0.00s)
+PASS
+ok  	example.org/auguard/internal/pipeline	1.499s
+=== RUN   TestReplayModelResponse
+--- PASS: TestReplayModelResponse (0.00s)
+=== RUN   TestReplayModelCanceled
+--- PASS: TestReplayModelCanceled (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers	1.141s
+=== RUN   TestArtifactReaderPaths
+    artifacts_test.go:62: regular/nested/inside symlink accepted; traversal/absolute/escape symlink/directory rejected
+--- PASS: TestArtifactReaderPaths (0.00s)
+=== RUN   TestArtifactReaderSize
+    artifacts_test.go:79: bytes=65536 accepted=true
+    artifacts_test.go:79: bytes=65537 accepted=false
+--- PASS: TestArtifactReaderSize (0.00s)
+=== RUN   TestArtifactFIFO
+    artifacts_test.go:98: FIFO without writer rejected before blocking read
+--- PASS: TestArtifactFIFO (0.00s)
+=== RUN   TestArtifactCancellationAndEntry
+    artifacts_test.go:123: read_artifact bytes=20 sha256=a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b
+--- PASS: TestArtifactCancellationAndEntry (0.00s)
+=== RUN   TestArtifactAtomicReport
+    artifacts_test.go:167: report mode=0600; valid JSON; rename failure preserved old file; no temporary files
+--- PASS: TestArtifactAtomicReport (0.00s)
+=== RUN   TestArtifactConcurrentReports
+--- PASS: TestArtifactConcurrentReports (0.00s)
+=== RUN   TestArtifactConstructor
+--- PASS: TestArtifactConstructor (0.00s)
+=== RUN   TestStubToolCopiesResult
+    stub_tool_test.go:29: caller input and earlier output cannot change the stored JSON result
+--- PASS: TestStubToolCopiesResult (0.00s)
+=== RUN   TestStubToolCanceled
+--- PASS: TestStubToolCanceled (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	1.036s
+CHECK OK

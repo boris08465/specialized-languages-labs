@@ -36,3 +36,7 @@ bash scripts/check.sh
 ## Лабораторная работа 5
 
 Проект: `au_guard/`; отчёт: `au_guard/reports/lab05.md`; проверенная версия: тег `lab05`.
+
+## Лабораторная работа 6
+
+Проект: `au_guard/`; отчёт: `au_guard/reports/lab06.md`; проверенная версия: тег `lab06`.

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"syscall"
 
 	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/events"
@@ -32,6 +33,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		fmt.Fprintln(errOut, "ERR_ARGUMENTS")
 		return 2
 	}
+	callerCtx := ctx
 	ctx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 	if ctx.Err() != nil {
@@ -50,6 +52,12 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	encoder := json.NewEncoder(out)
 	stats, err := pipeline.Process(ctx, source, handler, cfg.Workers, cfg.Queue,
 		func(d events.Decision) error { return encoder.Encode(d) })
+	// The signal watcher can close owned fds before cancellation has propagated
+	// to this timeout child. Classify that side effect using the original caller.
+	if callerCtx.Err() != nil && closedDescriptor(err) {
+		err = callerCtx.Err()
+		stats.Failed = 0
+	}
 	fmt.Fprintf(errOut, "read=%d succeeded=%d rejected=%d failed=%d max_active=%d\n",
 		stats.Read, stats.Succeeded, stats.Rejected, stats.Failed, stats.MaxActive)
 	if err != nil {
@@ -61,7 +69,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 
 func reportError(ctx context.Context, err error, errOut io.Writer) int {
 	var processErr *pipeline.ProcessError
-	if ctx.Err() != nil && !errors.As(err, &processErr) {
+	if ctx.Err() != nil && (!errors.As(err, &processErr) || closedDescriptor(err)) {
 		err = ctx.Err()
 	}
 	code, diagnostic := 4, "ERR_IO"
@@ -82,4 +90,8 @@ func reportError(ctx context.Context, err error, errOut io.Writer) int {
 		fmt.Fprintln(errOut, diagnostic)
 	}
 	return code
+}
+
+func closedDescriptor(err error) bool {
+	return errors.Is(err, os.ErrClosed) || errors.Is(err, syscall.EBADF)
 }

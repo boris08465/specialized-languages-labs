@@ -1,0 +1,1 @@
+ok  	example.org/auguard/cmd/au-guard	1.548s

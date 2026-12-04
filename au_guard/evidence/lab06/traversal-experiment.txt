@@ -1,0 +1,5 @@
+=== RUN   TestLab06CleanDoesNotConfine
+    escape_experiment_test.go:11: naive clean+open followed synthetic outside symlink; os.Root denied same link; no contents printed
+--- PASS: TestLab06CleanDoesNotConfine (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	0.008s
