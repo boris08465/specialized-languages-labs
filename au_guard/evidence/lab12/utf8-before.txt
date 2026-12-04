@@ -1,0 +1,8 @@
+--- FAIL: FuzzEventDecode (0.00s)
+    --- FAIL: FuzzEventDecode/seed#5 (0.00s)
+        json_fuzz_test.go:24: accepted invalid UTF-8
+    --- FAIL: FuzzEventDecode/seed4 (0.00s)
+        json_fuzz_test.go:24: accepted invalid UTF-8
+FAIL
+FAIL	example.org/auguard/internal/httpapi	0.012s
+FAIL

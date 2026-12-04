@@ -16,6 +16,7 @@ import (
 	"example.org/auguard/internal/authn"
 	"example.org/auguard/internal/control"
 	"example.org/auguard/internal/events"
+	"example.org/auguard/internal/observe"
 	"example.org/auguard/internal/tools"
 )
 
@@ -38,7 +39,9 @@ type Server struct {
 	Controls  control.Backend
 }
 type requestIDKey struct{}
+type runIDKey struct{}
 
+func RunID(ctx context.Context) string     { id, _ := ctx.Value(runIDKey{}).(string); return id }
 func RequestID(ctx context.Context) string { id, _ := ctx.Value(requestIDKey{}).(string); return id }
 func WriteProblem(w http.ResponseWriter, status int, code string) {
 	writeJSON(w, status, map[string]string{"error": code})
@@ -130,6 +133,16 @@ func (s *Server) ingest(w http.ResponseWriter, r *http.Request) {
 		WriteProblem(w, 500, "processing_failed")
 		return
 	}
+	runID, err := observe.NewRunID()
+	if err != nil {
+		WriteProblem(w, 503, "run_id_unavailable")
+		return
+	}
+	r = r.WithContext(context.WithValue(r.Context(), runIDKey{}, runID))
+	w.Header().Set("X-Run-ID", runID)
+	if s.Logger != nil {
+		s.Logger.With("request_id", RequestID(r.Context()), "run_id", runID).Info("pipeline_start")
+	}
 	d, err := s.Ingestor.Ingest(r.Context(), ev)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
@@ -192,7 +205,7 @@ func (s *Server) withRequestID(next http.Handler) http.Handler {
 		start := time.Now()
 		next.ServeHTTP(record, r)
 		if s.Logger != nil {
-			s.Logger.Info("request", "request_id", id, "route", safeRoute(r.URL.Path), "status", record.status, "duration_ms", time.Since(start).Milliseconds())
+			s.Logger.Info("request", "request_id", id, "route", safeRoute(r.URL.Path), "status", record.status, "category", errorCategory(record.status), "run_id", record.Header().Get("X-Run-ID"), "duration_ms", time.Since(start).Milliseconds())
 		}
 	})
 }
@@ -208,4 +221,21 @@ func safeRoute(path string) string {
 
 func NewHTTPServer(ctx context.Context, addr string, handler http.Handler) *http.Server {
 	return &http.Server{Addr: addr, Handler: handler, ReadHeaderTimeout: 2 * time.Second, ReadTimeout: 5 * time.Second, WriteTimeout: 5 * time.Second, IdleTimeout: 30 * time.Second, MaxHeaderBytes: 16 << 10, BaseContext: func(net.Listener) context.Context { return ctx }}
+}
+
+func errorCategory(status int) string {
+	switch {
+	case status < 400:
+		return "ok"
+	case status == 400 || status == 413 || status == 415 || status == 422:
+		return "bad_json"
+	case status == 401 || status == 403:
+		return "denied"
+	case status == 408 || status == 504:
+		return "timeout"
+	case status == 503:
+		return "db_unavailable"
+	default:
+		return "internal"
+	}
 }

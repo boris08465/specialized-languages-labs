@@ -1,0 +1,9 @@
+fuzz: elapsed: 0s, gathering baseline coverage: 0/8 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 8/8 completed, now fuzzing with 2 workers
+fuzz: elapsed: 9s, execs: 6437 (738/sec), new interesting: 8 (total: 16)
+fuzz: elapsed: 9s, execs: 6437 (0/sec), new interesting: 8 (total: 16)
+fuzz: elapsed: 12s, execs: 6437 (0/sec), new interesting: 8 (total: 16)
+fuzz: elapsed: 15s, execs: 6437 (0/sec), new interesting: 8 (total: 16)
+fuzz: elapsed: 16s, execs: 6437 (0/sec), new interesting: 8 (total: 16)
+PASS
+ok  	example.org/auguard/internal/httpapi	16.477s

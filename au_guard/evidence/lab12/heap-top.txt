@@ -1,0 +1,28 @@
+File: httpapi.test
+Build ID: 26e469dfbb38caea4264d6799880171984fd8ce7
+Type: alloc_space
+Time: 2026-12-04 21:07:39 MSK
+Showing nodes accounting for 627.60MB, 99.60% of 630.11MB total
+Dropped 22 nodes (cum <= 3.15MB)
+      flat  flat%   sum%        cum   cum%
+  230.07MB 36.51% 36.51%   230.07MB 36.51%  encoding/json/jsontext.NewDecoder (inline)
+  147.01MB 23.33% 59.84%   147.01MB 23.33%  encoding/json/jsontext.(*decoderState).fetch
+   84.51MB 13.41% 73.26%    84.51MB 13.41%  encoding/json/v2.JoinOptions (inline)
+   81.01MB 12.86% 86.11%   629.11MB 99.84%  example.org/auguard/internal/httpapi.decodeEvent
+   39.50MB  6.27% 92.38%    39.50MB  6.27%  bytes.NewReader (inline)
+      30MB  4.76% 97.14%   260.07MB 41.27%  encoding/json.NewDecoder
+   10.50MB  1.67% 98.81%    10.50MB  1.67%  strings.genSplit
+       5MB  0.79% 99.60%        5MB  0.79%  encoding/json/jsontext.(*stateMachine).pushObject (inline)
+         0     0% 99.60%   153.52MB 24.36%  encoding/json.(*Decoder).Decode
+         0     0% 99.60%    84.51MB 13.41%  encoding/json.(*Decoder).DisallowUnknownFields
+         0     0% 99.60%   152.01MB 24.13%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+         0     0% 99.60%   152.01MB 24.13%  encoding/json/jsontext.(*decoderState).ReadValue
+         0     0% 99.60%    96.01MB 15.24%  encoding/json/jsontext.(*decoderState).consumeObject
+         0     0% 99.60%    96.01MB 15.24%  encoding/json/jsontext.(*decoderState).consumeString
+         0     0% 99.60%    96.01MB 15.24%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 99.60%       51MB  8.09%  encoding/json/jsontext.(*decoderState).consumeWhitespace
+         0     0% 99.60%    10.50MB  1.67%  example.org/auguard/internal/events.Event.Validate
+         0     0% 99.60%   629.11MB 99.84%  example.org/auguard/internal/httpapi.BenchmarkDecodeEvent
+         0     0% 99.60%    10.50MB  1.67%  strings.Split (inline)
+         0     0% 99.60%   629.61MB 99.92%  testing.(*B).run1.func1
+         0     0% 99.60%   629.61MB 99.92%  testing.(*B).runN

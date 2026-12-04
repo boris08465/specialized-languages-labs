@@ -25,7 +25,7 @@ func TestServeBindFailureAndArguments(t *testing.T) {
 	if code := cli.Run(context.Background(), []string{"serve", "--addr", listener.Addr().String(), "--tokens-file", filepath.Join(dir, "tokens.json"), "--artifact-root", "../../testdata/artifacts", "--db", filepath.Join(t.TempDir(), "private", "state.db")}, nil, io.Discard, &diag); code != 4 {
 		t.Fatalf("bind code=%d", code)
 	}
-	for _, args := range [][]string{{"serve", "--addr", "0.0.0.0:8080"}, {"serve", "--addr", "bad"}, {"serve", "--unknown"}} {
+	for _, args := range [][]string{{"serve", "--addr", "0.0.0.0:8080"}, {"serve", "--addr", "bad"}, {"serve", "--unknown"}, {"serve", "--debug-addr", "0.0.0.0:6060"}, {"serve", "--debug-addr", "127.0.0.1:6061"}} {
 		diag.Reset()
 		if code := cli.Run(context.Background(), args, nil, io.Discard, &diag); code != 2 {
 			t.Fatal(code)
