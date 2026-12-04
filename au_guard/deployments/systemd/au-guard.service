@@ -6,6 +6,7 @@ WorkingDirectory=/home/student/.local/share/au_guard
 ExecStart=/home/student/.local/lib/au_guard/au-guard serve --addr 127.0.0.1:8080 --artifact-root /home/student/.local/share/au_guard/artifacts --db /home/student/.local/share/au_guard/state.db --tokens-file /home/student/.local/share/au_guard/tokens.json
 Restart=on-failure
 RestartSec=2
+SuccessExitStatus=130
 TimeoutStopSec=10
 NoNewPrivileges=yes
 UMask=0077
