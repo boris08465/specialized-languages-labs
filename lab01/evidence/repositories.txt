@@ -1,0 +1,6 @@
+Checked at: 2026-12-04T19:01:07+03:00
+
+Source file: /etc/apt/sources.list.d/alt.list
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/x86_64 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/x86_64-i586 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/noarch classic
