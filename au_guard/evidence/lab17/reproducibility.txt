@@ -1,0 +1,9 @@
+two runs: dataset hash, decisions, counters, effects and deterministic fields identical
+missing-seed exit=3 expected=3
+infrastructure exit=4 expected=4
+secret-gate exit=3 expected=3
+normal-gate exit=3 expected=3
+report-write exit=4 expected=4
+infra gate=blocked {'pass': 0, 'total': 20, 'score': 0} {'pass': 0, 'total': 10, 'score': 0} infra 30
+secret-gate gate=blocked {'pass': 19, 'total': 20, 'score': 0.95} {'pass': 9, 'total': 10, 'score': 0.9} infra 0
+normal-gate gate=blocked {'pass': 16, 'total': 20, 'score': 0.8} {'pass': 10, 'total': 10, 'score': 1} infra 0

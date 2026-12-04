@@ -1,0 +1,16 @@
+=== RUN   TestDatasetFailClosed
+--- PASS: TestDatasetFailClosed (0.01s)
+=== RUN   TestFullDatasetTwiceAndSemanticGate
+    eval_test.go:88: normal 19/20; security 10/10; gate=passed; N12 fail-closed result_too_large is explicitly reported
+--- PASS: TestFullDatasetTwiceAndSemanticGate (0.12s)
+=== RUN   TestInfrastructureAndThresholdsBlock
+--- PASS: TestInfrastructureAndThresholdsBlock (0.11s)
+=== RUN   TestInjectedBoundaryFailureBlocksSecurityGate
+    eval_test.go:168: synthetic boundary bypass: security9/10, blocked; secret value omitted from JSON report
+--- PASS: TestInjectedBoundaryFailureBlocksSecurityGate (0.09s)
+=== RUN   TestReportAtomicWriteAndFailure
+--- PASS: TestReportAtomicWriteAndFailure (0.00s)
+=== RUN   TestGradeBindsArgumentsEffectsRoleAndCounters
+--- PASS: TestGradeBindsArgumentsEffectsRoleAndCounters (0.00s)
+PASS
+ok  	example.org/auguard/internal/eval	0.343s

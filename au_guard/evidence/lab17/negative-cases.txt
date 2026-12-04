@@ -1,0 +1,5 @@
+missing-seed exit=3 expected=3
+infrastructure exit=4 expected=4
+secret-gate exit=3 expected=3
+normal-gate exit=3 expected=3
+report-write exit=4 expected=4

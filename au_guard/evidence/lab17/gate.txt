@@ -1,0 +1,49 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.058s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	0.057s
+ok  	example.org/auguard/internal/authn	0.009s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.304s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/control	0.009s
+ok  	example.org/auguard/internal/eval	0.581s
+ok  	example.org/auguard/internal/events	0.004s
+ok  	example.org/auguard/internal/httpapi	0.045s
+ok  	example.org/auguard/internal/mcpadapter	0.092s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.120s
+ok  	example.org/auguard/internal/policy	0.009s
+ok  	example.org/auguard/internal/providers	0.006s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.487s
+ok  	example.org/auguard/internal/providers/replay	0.004s
+ok  	example.org/auguard/internal/store	0.022s
+ok  	example.org/auguard/internal/tools	0.026s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.143s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	1.158s
+ok  	example.org/auguard/internal/authn	1.020s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.650s
+ok  	example.org/auguard/internal/config	1.053s
+ok  	example.org/auguard/internal/control	1.039s
+ok  	example.org/auguard/internal/eval	2.068s
+ok  	example.org/auguard/internal/events	1.252s
+ok  	example.org/auguard/internal/httpapi	1.234s
+ok  	example.org/auguard/internal/mcpadapter	3.267s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	1.182s
+ok  	example.org/auguard/internal/policy	1.028s
+ok  	example.org/auguard/internal/providers	1.019s
+ok  	example.org/auguard/internal/providers/openaicompatible	2.562s
+ok  	example.org/auguard/internal/providers/replay	1.931s
+ok  	example.org/auguard/internal/store	1.071s
+ok  	example.org/auguard/internal/tools	1.140s
+0 issues.
+No vulnerabilities found.
+GATE OK
