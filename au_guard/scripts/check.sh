@@ -6,7 +6,7 @@ export GOTOOLCHAIN=local
 export GOPROXY=off
 export GOENV=off
 export GOWORK=off
-export GOFLAGS=
+export GOFLAGS=-mod=vendor
 export CGO_ENABLED=1
 
 expected=$(cat toolchain.txt)

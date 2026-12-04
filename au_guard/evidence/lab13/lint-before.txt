@@ -1,0 +1,40 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.037s
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/authn	0.009s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.144s
+ok  	example.org/auguard/internal/config	0.006s
+ok  	example.org/auguard/internal/control	0.005s
+ok  	example.org/auguard/internal/events	0.007s
+ok  	example.org/auguard/internal/httpapi	0.062s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.115s
+ok  	example.org/auguard/internal/policy	0.024s
+ok  	example.org/auguard/internal/providers	0.012s
+ok  	example.org/auguard/internal/store	0.022s
+ok  	example.org/auguard/internal/tools	0.026s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.126s
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/authn	1.033s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.259s
+ok  	example.org/auguard/internal/config	1.031s
+ok  	example.org/auguard/internal/control	1.179s
+ok  	example.org/auguard/internal/events	1.161s
+ok  	example.org/auguard/internal/httpapi	2.567s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	2.372s
+ok  	example.org/auguard/internal/policy	1.681s
+ok  	example.org/auguard/internal/providers	1.731s
+ok  	example.org/auguard/internal/store	1.105s
+ok  	example.org/auguard/internal/tools	1.194s
+internal/events/event.go:23:6: QF1001: could apply De Morgan's law (staticcheck)
+		if !((b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') ||
+		   ^
+internal/pipeline/pool.go:244:3: QF1001: could apply De Morgan's law (staticcheck)
+		!(parent.Err() != nil && (errors.Is(primary, context.Canceled) || errors.Is(primary, context.DeadlineExceeded))) {
+		^
+2 issues:
+* staticcheck: 2

@@ -241,7 +241,7 @@ func Process(parent context.Context, src EventSource, handler EventHandler,
 	stats.Read, stats.Rejected = summary.Read, summary.Rejected
 	stats.MaxActive = int(peak.Load())
 	if primary != nil && !errors.Is(primary, ErrRejected) &&
-		!(parent.Err() != nil && (errors.Is(primary, context.Canceled) || errors.Is(primary, context.DeadlineExceeded))) {
+		(parent.Err() == nil || (!errors.Is(primary, context.Canceled) && !errors.Is(primary, context.DeadlineExceeded))) {
 		stats.Failed = 1
 	}
 	if primary != nil {

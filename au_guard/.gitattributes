@@ -1,0 +1,3 @@
+# Preserve upstream vendored files and verbatim terminal output.
+/vendor/** -whitespace
+/evidence/** -whitespace

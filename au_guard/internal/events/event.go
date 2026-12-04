@@ -20,8 +20,9 @@ func (e Event) Validate() error {
 	}
 	for i := 0; i < len(e.ID); i++ {
 		b := e.ID[i]
-		if !((b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') ||
-			(b >= '0' && b <= '9') || b == '_' || b == '-') {
+		allowed := (b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') ||
+			(b >= '0' && b <= '9') || b == '_' || b == '-'
+		if !allowed {
 			return &ValidationError{Field: "id"}
 		}
 	}

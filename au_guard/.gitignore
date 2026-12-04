@@ -2,3 +2,9 @@
 /testdata/artifacts/report.json
 *.token
 /var/
+/dist/
+/tools/bin/
+/tools/downloads/
+*.test
+*.out
+tokens.json

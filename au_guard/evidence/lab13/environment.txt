@@ -1,0 +1,16 @@
+go version go1.27.4-X:nodwarf5 linux/amd64
+x86_64-alt-linux-gcc (GCC) 13.2.1 20240128 (ALT Sisyphus 13.2.1-alt3)
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+golang-1.27.4-alt1.x86_64
+git-core-2.50.1-alt1.x86_64
+gcc-13-alt1.x86_64
+glibc-devel-2.38.0.223.f053ff-alt1.p11.1.x86_64
+golangci-lint has version 2.14.0 built with go1.27.0 from 114493f9 on 2026-09-24T11:07:15Z
+Go: go1.27.4-X:nodwarf5
+Scanner: govulncheck@v1.8.0
+DB: https://vuln.go.dev
+DB updated: 2026-11-24 15:56:00 +0000 UTC
+
