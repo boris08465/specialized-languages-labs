@@ -67,3 +67,7 @@ cat testdata/events.jsonl | ./bin/au-guard ingest --input - --workers 4 --queue 
 ```
 
 С версии lab03 простой запуск без команды возвращает код 2. Основная команда — ingest; доступны --max-events 1..1000 и --timeout 100ms..30s. stdout содержит JSONL, stderr — только диагностику. Версия lab02 с двумя встроенными событиями доступна по одноимённому тегу.
+
+## Лабораторная работа 4
+
+С версии lab04 ingest использует ограниченный пул workers и queue. Один координатор выдаёт JSONL в порядке входа; stderr содержит строку read/succeeded/rejected/failed/max_active. Незавершённое окно, включая reorder map, ограничено workers+queue. Подробности и негативный эксперимент: reports/lab04.md, evidence/lab04/.

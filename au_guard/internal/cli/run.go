@@ -48,22 +48,15 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	source := pipeline.NewJSONLSource(in, cfg.MaxLineBytes, cfg.MaxEvents)
 	handler := pipeline.RuleHandler{}
 	encoder := json.NewEncoder(out)
-	for {
-		event, err := source.Next(ctx)
-		if errors.Is(err, io.EOF) {
-			return 0
-		}
-		if err != nil {
-			return reportError(ctx, err, errOut)
-		}
-		decision, err := handler.Handle(ctx, event)
-		if err != nil {
-			return reportError(ctx, err, errOut)
-		}
-		if err := encoder.Encode(decision); err != nil {
-			return reportError(ctx, err, errOut)
-		}
+	stats, err := pipeline.Process(ctx, source, handler, cfg.Workers, cfg.Queue,
+		func(d events.Decision) error { return encoder.Encode(d) })
+	fmt.Fprintf(errOut, "read=%d succeeded=%d rejected=%d failed=%d max_active=%d\n",
+		stats.Read, stats.Succeeded, stats.Rejected, stats.Failed, stats.MaxActive)
+	if err != nil {
+		return reportError(ctx, err, errOut)
 	}
+	return 0
+
 }
 
 func reportError(ctx context.Context, err error, errOut io.Writer) int {

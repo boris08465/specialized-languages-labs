@@ -1,0 +1,8 @@
+ok  	example.org/auguard/cmd/au-guard	0.005s
+ok  	example.org/auguard/internal/cli	0.008s
+ok  	example.org/auguard/internal/config	0.004s
+ok  	example.org/auguard/internal/events	0.007s
+ok  	example.org/auguard/internal/pipeline	0.185s
+ok  	example.org/auguard/internal/providers	0.004s
+ok  	example.org/auguard/internal/tools	0.004s
+CHECK OK

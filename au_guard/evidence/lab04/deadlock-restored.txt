@@ -1,0 +1,5 @@
+=== RUN   TestPoolCancellationDeadline
+    pool_test.go:268: deadline=100ms returned=222.477321ms active_after_return=0
+--- PASS: TestPoolCancellationDeadline (0.22s)
+PASS
+ok  	example.org/auguard/internal/pipeline	0.234s

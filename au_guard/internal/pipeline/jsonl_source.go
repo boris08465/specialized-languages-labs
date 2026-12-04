@@ -104,7 +104,7 @@ func (s *JSONLSource) Next(ctx context.Context) (events.Event, error) {
 		return events.Event{}, &SourceError{Line: s.line, Stage: "trailing_json", Cause: ErrTrailingJSON}
 	}
 	if err := event.Validate(); err != nil {
-		return events.Event{}, &SourceError{Line: s.line, Stage: "validate", Cause: err}
+		return events.Event{}, &SourceError{Line: s.line, Stage: "validate", Cause: fmt.Errorf("%w: %w", ErrRejected, err)}
 	}
 	s.count++
 	return event, nil
