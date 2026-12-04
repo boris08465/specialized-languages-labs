@@ -16,3 +16,5 @@ go run ./cmd/artifact-demo
 Демонстрация read_artifact работает только с фиксированными синтетическими fixtures testdata/artifacts и атомарно обновляет исключённый из Git report.json. Произвольные инструменты из Event.Message не запускаются.
 
 Модуль example.org/auguard расположен в au_guard/, отдельно от модуля lab01/. Точная версия Go записана в toolchain.txt. check включает форматирование, go vet, обычные тесты, CGO_ENABLED=1 go test -race и сборку. Основа среды и прежние проверки сохранены в evidence/lab01..lab05.
+
+Лабораторная 7: `go run ./cmd/hash-demo` вычисляет SHA-256 фиксированного fixture через /usr/bin/sha256sum и атомарно обновляет локальный отчёт.

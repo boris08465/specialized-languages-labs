@@ -1,9 +1,12 @@
 package tools
 
 import (
+	"bytes"
+	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -17,6 +20,35 @@ type ArtifactReport struct {
 	Bytes    int64  `json:"bytes"`
 	SHA256   string `json:"sha256"`
 	Status   string `json:"status"`
+	Tool     string `json:"tool,omitempty"`
+	Code     string `json:"code,omitempty"`
+}
+
+func (r *ArtifactReader) UpdateHashReport(result HashResult) error {
+	r.reportMu.Lock()
+	defer r.reportMu.Unlock()
+	data, err := r.Read(context.Background(), "report.json")
+	if err != nil {
+		return err
+	}
+	var report ArtifactReport
+	dec := json.NewDecoder(bytes.NewReader(data))
+	dec.DisallowUnknownFields()
+	if err = dec.Decode(&report); err != nil {
+		return errors.New("invalid current artifact report")
+	}
+	if err = dec.Decode(new(any)); err != io.EOF {
+		return errors.New("invalid current artifact report")
+	}
+	if report.Artifact != result.Path {
+		return errors.New("artifact report binding mismatch")
+	}
+	report.SHA256 = result.SHA256
+	report.Bytes = result.Bytes
+	report.Status = "hashed"
+	report.Tool = "hash_artifact"
+	report.Code = "ok"
+	return r.writeReportWith(report, r.root.Rename)
 }
 
 func (r *ArtifactReader) WriteReport(report ArtifactReport) error {

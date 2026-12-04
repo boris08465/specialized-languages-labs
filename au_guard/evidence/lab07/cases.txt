@@ -1,0 +1,7 @@
+valid exit=0
+bad exit=3
+event_limit exit=3
+arguments exit=2
+missing_file exit=4
+line_65537 exit=3
+line_65537 content_bytes=65537 stdout_bytes=0
