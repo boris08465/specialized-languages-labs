@@ -1,0 +1,2 @@
+read=1 succeeded=0 rejected=0 failed=1 max_active=0
+ERR_DATA line=2 stage=event_limit

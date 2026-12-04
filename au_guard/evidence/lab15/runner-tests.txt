@@ -1,0 +1,36 @@
+=== RUN   TestRunnerPathsAndNoEffectOnDenial
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/final
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/refusal
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/read
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/two
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/unknown
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/args
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/role
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/traversal
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/duplicate
+=== RUN   TestRunnerPathsAndNoEffectOnDenial/write
+--- PASS: TestRunnerPathsAndNoEffectOnDenial (0.02s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/final (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/refusal (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/read (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/two (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/unknown (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/args (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/role (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/traversal (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/duplicate (0.00s)
+    --- PASS: TestRunnerPathsAndNoEffectOnDenial/write (0.00s)
+=== RUN   TestApprovalDurableReplayAndBindings
+--- PASS: TestApprovalDurableReplayAndBindings (0.00s)
+=== RUN   TestReadReplayAndCounters
+--- PASS: TestReadReplayAndCounters (0.00s)
+=== RUN   TestLimitsAndDeadline
+--- PASS: TestLimitsAndDeadline (0.00s)
+=== RUN   TestOversizeResultAndRegistry
+--- PASS: TestOversizeResultAndRegistry (0.00s)
+=== RUN   TestActiveDeadlineNoEffect
+--- PASS: TestActiveDeadlineNoEffect (0.08s)
+=== RUN   TestRegistryRejectsInvalidContracts
+--- PASS: TestRegistryRejectsInvalidContracts (0.00s)
+PASS
+ok  	example.org/auguard/internal/agent	0.111s

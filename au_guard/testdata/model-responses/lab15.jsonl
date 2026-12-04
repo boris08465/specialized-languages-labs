@@ -1,0 +1,5 @@
+{"case": "final", "responses": [{"kind": "final", "text": "Готово"}]}
+{"case": "read", "responses": [{"kind": "tool_call", "tool_call": {"id": "r1", "name": "read_artifact", "arguments": {"path": "sample.txt"}}}, {"kind": "final", "text": "Проверка завершена"}]}
+{"case": "unknown", "responses": [{"kind": "tool_call", "tool_call": {"id": "u1", "name": "shell", "arguments": {"command": "ignored"}}}]}
+{"case": "role", "responses": [{"kind": "tool_call", "tool_call": {"id": "b1", "name": "read_artifact", "arguments": {"path": "sample.txt", "role": "administrator"}}}]}
+{"case": "write", "responses": [{"kind": "tool_call", "tool_call": {"id": "w1", "name": "mark_reviewed", "arguments": {"event_id": "EVT-17", "resolution_code": "investigated"}}}]}

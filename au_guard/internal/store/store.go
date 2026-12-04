@@ -84,7 +84,7 @@ func (s *Store) migrate(ctx context.Context) error {
 	if _, err = tx.ExecContext(ctx, "CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,applied_at TEXT NOT NULL)"); err != nil {
 		return err
 	}
-	for _, name := range []string{"001_core.sql", "002_controls.sql"} {
+	for _, name := range []string{"001_core.sql", "002_controls.sql", "003_agent.sql"} {
 		version, _ := strconv.Atoi(name[:3])
 		var count int
 		if err = tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM schema_migrations WHERE version=?", version).Scan(&count); err != nil {

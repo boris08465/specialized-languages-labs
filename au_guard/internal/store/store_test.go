@@ -66,7 +66,7 @@ func TestStoreSQLPayloadDuplicateAndRestart(t *testing.T) {
 		t.Fatal("restart lost decision", err)
 	}
 	var versions int
-	if err = reopened.db.QueryRow("SELECT COUNT(*) FROM schema_migrations").Scan(&versions); err != nil || versions != 2 {
+	if err = reopened.db.QueryRow("SELECT COUNT(*) FROM schema_migrations").Scan(&versions); err != nil || versions != 3 {
 		t.Fatal("migrations reapplied")
 	}
 	info, err := os.Stat(path)

@@ -150,6 +150,9 @@ type ActionResult struct {
 }
 
 func (s *Store) ExecuteAction(ctx context.Context, req ActionRequest, apply func(context.Context, *sql.Tx) ([]byte, error)) (ActionResult, error) {
+	if req.ApprovalID == "" && (req.Tool == "read_artifact" || req.Tool == "hash_artifact") {
+		return s.executeReadAction(ctx, req, apply)
+	}
 	return s.executeAction(ctx, "", req, apply)
 }
 func (s *Store) executeAction(ctx context.Context, request string, req ActionRequest, apply func(context.Context, *sql.Tx) ([]byte, error)) (ActionResult, error) {
