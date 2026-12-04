@@ -1,0 +1,12 @@
+{
+	"CGO_ENABLED": "1",
+	"GOAMD64": "v1",
+	"GOARCH": "amd64",
+	"GOCACHE": "/home/student/.cache/go-build",
+	"GOMOD": "/home/student/go-course/specialized-languages-labs/lab01/go.mod",
+	"GOMODCACHE": "/home/student/go/pkg/mod",
+	"GOOS": "linux",
+	"GOPATH": "/home/student/go",
+	"GOROOT": "/usr/lib/golang",
+	"GOTOOLCHAIN": "local"
+}

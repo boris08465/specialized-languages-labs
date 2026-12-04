@@ -1,0 +1,1 @@
+4f8d6caafac8dee861162bac0f4e69e75095e1ed7b6ad4218c3c757deca69810  bin/standcheck

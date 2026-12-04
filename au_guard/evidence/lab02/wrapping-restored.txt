@@ -1,0 +1,6 @@
+=== RUN   TestRuleHandlerInvalidEvent
+    rule_handler_test.go:57: error text: handle event: invalid event field: severity
+    rule_handler_test.go:58: errors.Is(ErrInvalidEvent)=true; errors.As(ValidationError)=true
+--- PASS: TestRuleHandlerInvalidEvent (0.00s)
+PASS
+ok  	example.org/auguard/internal/pipeline	0.004s

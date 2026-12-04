@@ -1,0 +1,190 @@
+=== RUN   TestProcessReplaceableHandler
+    main_test.go:34: {"event_id":"demo_1","action":"observe","reason":"test_rule"}
+--- PASS: TestProcessReplaceableHandler (0.00s)
+=== RUN   TestProcessEmptySource
+--- PASS: TestProcessEmptySource (0.00s)
+=== RUN   TestProcessReadError
+--- PASS: TestProcessReadError (0.00s)
+=== RUN   TestProcessWrappedEOF
+--- PASS: TestProcessWrappedEOF (0.00s)
+=== RUN   TestProcessCanceled
+--- PASS: TestProcessCanceled (0.00s)
+=== RUN   TestProcessInvalidEventKeepsEarlierDecision
+--- PASS: TestProcessInvalidEventKeepsEarlierDecision (0.00s)
+=== RUN   TestProcessWriteError
+--- PASS: TestProcessWriteError (0.00s)
+PASS
+ok  	example.org/auguard/cmd/au-guard	0.004s
+=== RUN   TestDefault
+--- PASS: TestDefault (0.00s)
+=== RUN   TestConfigBoundaries
+=== RUN   TestConfigBoundaries/workers_1
+=== RUN   TestConfigBoundaries/workers_16
+=== RUN   TestConfigBoundaries/workers_0
+=== RUN   TestConfigBoundaries/workers_17
+=== RUN   TestConfigBoundaries/queue_1
+=== RUN   TestConfigBoundaries/queue_64
+=== RUN   TestConfigBoundaries/queue_0
+=== RUN   TestConfigBoundaries/queue_65
+=== RUN   TestConfigBoundaries/max_line_bytes_128
+=== RUN   TestConfigBoundaries/max_line_bytes_65536
+=== RUN   TestConfigBoundaries/max_line_bytes_127
+=== RUN   TestConfigBoundaries/max_line_bytes_65537
+=== RUN   TestConfigBoundaries/max_events_1
+=== RUN   TestConfigBoundaries/max_events_1000
+=== RUN   TestConfigBoundaries/max_events_0
+=== RUN   TestConfigBoundaries/max_events_1001
+=== RUN   TestConfigBoundaries/timeout_99ms
+=== RUN   TestConfigBoundaries/timeout_100ms
+=== RUN   TestConfigBoundaries/timeout_30s
+=== RUN   TestConfigBoundaries/timeout_30.000000001s
+--- PASS: TestConfigBoundaries (0.00s)
+    --- PASS: TestConfigBoundaries/workers_1 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_16 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_0 (0.00s)
+    --- PASS: TestConfigBoundaries/workers_17 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_1 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_64 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_0 (0.00s)
+    --- PASS: TestConfigBoundaries/queue_65 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_128 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_65536 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_127 (0.00s)
+    --- PASS: TestConfigBoundaries/max_line_bytes_65537 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1000 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_0 (0.00s)
+    --- PASS: TestConfigBoundaries/max_events_1001 (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_99ms (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_100ms (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_30s (0.00s)
+    --- PASS: TestConfigBoundaries/timeout_30.000000001s (0.00s)
+PASS
+ok  	example.org/auguard/internal/config	0.006s
+=== RUN   TestEventValidate
+=== RUN   TestEventValidate/id_empty
+=== RUN   TestEventValidate/id_one
+=== RUN   TestEventValidate/id_64
+=== RUN   TestEventValidate/id_65
+=== RUN   TestEventValidate/id_space
+=== RUN   TestEventValidate/id_cyrillic
+=== RUN   TestEventValidate/id_allowed_ascii
+=== RUN   TestEventValidate/kind_auth
+=== RUN   TestEventValidate/kind_file
+=== RUN   TestEventValidate/kind_process
+=== RUN   TestEventValidate/kind_unknown
+=== RUN   TestEventValidate/severity_0
+=== RUN   TestEventValidate/severity_10
+=== RUN   TestEventValidate/severity_minus_1
+=== RUN   TestEventValidate/severity_11
+=== RUN   TestEventValidate/message_empty
+=== RUN   TestEventValidate/message_ascii_4096
+=== RUN   TestEventValidate/message_ascii_4097
+=== RUN   TestEventValidate/message_cyrillic_2048
+=== RUN   TestEventValidate/message_cyrillic_2049
+=== RUN   TestEventValidate/message_invalid_utf8
+=== RUN   TestEventValidate/artifact_empty
+=== RUN   TestEventValidate/artifact_relative
+=== RUN   TestEventValidate/artifact_256
+=== RUN   TestEventValidate/artifact_257
+=== RUN   TestEventValidate/artifact_absolute
+=== RUN   TestEventValidate/artifact_dotdot
+=== RUN   TestEventValidate/artifact_parent
+=== RUN   TestEventValidate/artifact_middle_parent
+=== RUN   TestEventValidate/artifact_backslash
+=== RUN   TestEventValidate/artifact_nul
+=== RUN   TestEventValidate/artifact_dots_in_name
+--- PASS: TestEventValidate (0.00s)
+    --- PASS: TestEventValidate/id_empty (0.00s)
+    --- PASS: TestEventValidate/id_one (0.00s)
+    --- PASS: TestEventValidate/id_64 (0.00s)
+    --- PASS: TestEventValidate/id_65 (0.00s)
+    --- PASS: TestEventValidate/id_space (0.00s)
+    --- PASS: TestEventValidate/id_cyrillic (0.00s)
+    --- PASS: TestEventValidate/id_allowed_ascii (0.00s)
+    --- PASS: TestEventValidate/kind_auth (0.00s)
+    --- PASS: TestEventValidate/kind_file (0.00s)
+    --- PASS: TestEventValidate/kind_process (0.00s)
+    --- PASS: TestEventValidate/kind_unknown (0.00s)
+    --- PASS: TestEventValidate/severity_0 (0.00s)
+    --- PASS: TestEventValidate/severity_10 (0.00s)
+    --- PASS: TestEventValidate/severity_minus_1 (0.00s)
+    --- PASS: TestEventValidate/severity_11 (0.00s)
+    --- PASS: TestEventValidate/message_empty (0.00s)
+    --- PASS: TestEventValidate/message_ascii_4096 (0.00s)
+    --- PASS: TestEventValidate/message_ascii_4097 (0.00s)
+    --- PASS: TestEventValidate/message_cyrillic_2048 (0.00s)
+    --- PASS: TestEventValidate/message_cyrillic_2049 (0.00s)
+    --- PASS: TestEventValidate/message_invalid_utf8 (0.00s)
+    --- PASS: TestEventValidate/artifact_empty (0.00s)
+    --- PASS: TestEventValidate/artifact_relative (0.00s)
+    --- PASS: TestEventValidate/artifact_256 (0.00s)
+    --- PASS: TestEventValidate/artifact_257 (0.00s)
+    --- PASS: TestEventValidate/artifact_absolute (0.00s)
+    --- PASS: TestEventValidate/artifact_dotdot (0.00s)
+    --- PASS: TestEventValidate/artifact_parent (0.00s)
+    --- PASS: TestEventValidate/artifact_middle_parent (0.00s)
+    --- PASS: TestEventValidate/artifact_backslash (0.00s)
+    --- PASS: TestEventValidate/artifact_nul (0.00s)
+    --- PASS: TestEventValidate/artifact_dots_in_name (0.00s)
+=== RUN   TestEventValidationOrder
+--- PASS: TestEventValidationOrder (0.00s)
+=== RUN   TestValidationErrorDoesNotExposeMessage
+    event_test.go:120: error contains only the field: invalid event field: severity
+--- PASS: TestValidationErrorDoesNotExposeMessage (0.00s)
+PASS
+ok  	example.org/auguard/internal/events	0.005s
+=== RUN   TestRuleHandlerThreshold
+=== RUN   TestRuleHandlerThreshold/severity_2
+    rule_handler_test.go:33: severity=2 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_6
+    rule_handler_test.go:33: severity=6 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_7
+    rule_handler_test.go:33: severity=7 -> review/high_severity
+=== RUN   TestRuleHandlerThreshold/severity_9
+    rule_handler_test.go:33: severity=9 -> review/high_severity
+--- PASS: TestRuleHandlerThreshold (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_2 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_6 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_7 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_9 (0.00s)
+=== RUN   TestRuleHandlerInvalidEvent
+    rule_handler_test.go:57: error text: handle event: invalid event field: severity
+    rule_handler_test.go:58: errors.Is(ErrInvalidEvent)=true; errors.As(ValidationError)=true
+--- PASS: TestRuleHandlerInvalidEvent (0.00s)
+=== RUN   TestRuleHandlerContext
+=== RUN   TestRuleHandlerContext/canceled
+=== RUN   TestRuleHandlerContext/deadline
+--- PASS: TestRuleHandlerContext (0.00s)
+    --- PASS: TestRuleHandlerContext/canceled (0.00s)
+    --- PASS: TestRuleHandlerContext/deadline (0.00s)
+=== RUN   TestSliceSourceOrderAndEOF
+    slice_source_test.go:29: demo_1, demo_2, EOF, EOF
+--- PASS: TestSliceSourceOrderAndEOF (0.00s)
+=== RUN   TestSliceSourceOwnsInput
+--- PASS: TestSliceSourceOwnsInput (0.00s)
+=== RUN   TestSliceSourceContextDoesNotConsume
+=== RUN   TestSliceSourceContextDoesNotConsume/canceled
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+=== RUN   TestSliceSourceContextDoesNotConsume/deadline
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+--- PASS: TestSliceSourceContextDoesNotConsume (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/canceled (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/deadline (0.00s)
+=== RUN   TestSliceSourceEmpty
+--- PASS: TestSliceSourceEmpty (0.00s)
+PASS
+ok  	example.org/auguard/internal/pipeline	0.006s
+=== RUN   TestReplayModelResponse
+--- PASS: TestReplayModelResponse (0.00s)
+=== RUN   TestReplayModelCanceled
+--- PASS: TestReplayModelCanceled (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers	0.007s
+=== RUN   TestStubToolCopiesResult
+    stub_tool_test.go:29: caller input and earlier output cannot change the stored JSON result
+--- PASS: TestStubToolCopiesResult (0.00s)
+=== RUN   TestStubToolCanceled
+--- PASS: TestStubToolCanceled (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	0.004s
