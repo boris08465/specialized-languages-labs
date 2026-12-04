@@ -1,0 +1,145 @@
+=== RUN   TestRunSuccess
+--- PASS: TestRunSuccess (0.00s)
+=== RUN   TestRunEmpty
+--- PASS: TestRunEmpty (0.00s)
+=== RUN   TestRunArguments
+=== RUN   TestRunArguments/#00
+=== RUN   TestRunArguments/serve
+=== RUN   TestRunArguments/ingest_--unknown
+=== RUN   TestRunArguments/ingest_--input
+=== RUN   TestRunArguments/ingest_--workers_zero
+=== RUN   TestRunArguments/ingest_--workers_0
+=== RUN   TestRunArguments/ingest_--workers_17
+=== RUN   TestRunArguments/ingest_--queue_0
+=== RUN   TestRunArguments/ingest_--queue_65
+=== RUN   TestRunArguments/ingest_--max-events_0
+=== RUN   TestRunArguments/ingest_--max-events_1001
+=== RUN   TestRunArguments/ingest_--timeout_0s
+=== RUN   TestRunArguments/ingest_--timeout_-1s
+=== RUN   TestRunArguments/ingest_--timeout_99ms
+=== RUN   TestRunArguments/ingest_--timeout_bad
+=== RUN   TestRunArguments/ingest_extra
+--- PASS: TestRunArguments (0.00s)
+    --- PASS: TestRunArguments/#00 (0.00s)
+    --- PASS: TestRunArguments/serve (0.00s)
+    --- PASS: TestRunArguments/ingest_--unknown (0.00s)
+    --- PASS: TestRunArguments/ingest_--input (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_zero (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_17 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_65 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_1001 (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_0s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_-1s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_99ms (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_bad (0.00s)
+    --- PASS: TestRunArguments/ingest_extra (0.00s)
+=== RUN   TestRunBadData
+--- PASS: TestRunBadData (0.00s)
+=== RUN   TestRunLineBoundary
+    run_test.go:84: record bytes=65536 exit=0
+    run_test.go:84: record bytes=65537 exit=3
+--- PASS: TestRunLineBoundary (0.00s)
+=== RUN   TestRunPartialOutput
+--- PASS: TestRunPartialOutput (0.00s)
+=== RUN   TestRunMaxEvents
+--- PASS: TestRunMaxEvents (0.00s)
+=== RUN   TestRunFile
+--- PASS: TestRunFile (0.00s)
+=== RUN   TestRunIOErrors
+--- PASS: TestRunIOErrors (0.00s)
+=== RUN   TestRunContextCodes
+--- PASS: TestRunContextCodes (0.00s)
+PASS
+ok  	example.org/auguard/internal/cli	0.007s
+=== RUN   TestJSONLSourceStrict
+=== RUN   TestJSONLSourceStrict/empty
+=== RUN   TestJSONLSourceStrict/blank
+=== RUN   TestJSONLSourceStrict/whitespace
+=== RUN   TestJSONLSourceStrict/malformed
+=== RUN   TestJSONLSourceStrict/unknown_field
+=== RUN   TestJSONLSourceStrict/two_objects
+=== RUN   TestJSONLSourceStrict/trailing_garbage
+=== RUN   TestJSONLSourceStrict/invalid_event
+--- PASS: TestJSONLSourceStrict (0.00s)
+    --- PASS: TestJSONLSourceStrict/empty (0.00s)
+    --- PASS: TestJSONLSourceStrict/blank (0.00s)
+    --- PASS: TestJSONLSourceStrict/whitespace (0.00s)
+    --- PASS: TestJSONLSourceStrict/malformed (0.00s)
+    --- PASS: TestJSONLSourceStrict/unknown_field (0.00s)
+    --- PASS: TestJSONLSourceStrict/two_objects (0.00s)
+    --- PASS: TestJSONLSourceStrict/trailing_garbage (0.00s)
+    --- PASS: TestJSONLSourceStrict/invalid_event (0.00s)
+=== RUN   TestJSONLLineBoundary
+=== RUN   TestJSONLLineBoundary/EOF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/EOF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+=== RUN   TestJSONLLineBoundary/LF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/LF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+=== RUN   TestJSONLLineBoundary/CRLF/65536
+    jsonl_source_test.go:65: content bytes=65536; accepted=true
+=== RUN   TestJSONLLineBoundary/CRLF/65537
+    jsonl_source_test.go:65: content bytes=65537; accepted=false
+--- PASS: TestJSONLLineBoundary (0.00s)
+    --- PASS: TestJSONLLineBoundary/EOF/65536 (0.00s)
+    --- PASS: TestJSONLLineBoundary/EOF/65537 (0.00s)
+    --- PASS: TestJSONLLineBoundary/LF/65536 (0.00s)
+    --- PASS: TestJSONLLineBoundary/LF/65537 (0.00s)
+    --- PASS: TestJSONLLineBoundary/CRLF/65536 (0.00s)
+    --- PASS: TestJSONLLineBoundary/CRLF/65537 (0.00s)
+=== RUN   TestJSONLSourceLastLineAndCRLF
+--- PASS: TestJSONLSourceLastLineAndCRLF (0.00s)
+=== RUN   TestJSONLSourceMaxEvents
+--- PASS: TestJSONLSourceMaxEvents (0.00s)
+=== RUN   TestJSONLSourceCancellationDoesNotRead
+--- PASS: TestJSONLSourceCancellationDoesNotRead (0.00s)
+=== RUN   TestJSONLSourceStreaming
+--- PASS: TestJSONLSourceStreaming (0.00s)
+=== RUN   TestJSONLSourceSafeError
+--- PASS: TestJSONLSourceSafeError (0.00s)
+=== RUN   TestRuleHandlerThreshold
+=== RUN   TestRuleHandlerThreshold/severity_2
+    rule_handler_test.go:33: severity=2 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_6
+    rule_handler_test.go:33: severity=6 -> observe/low_severity
+=== RUN   TestRuleHandlerThreshold/severity_7
+    rule_handler_test.go:33: severity=7 -> review/high_severity
+=== RUN   TestRuleHandlerThreshold/severity_9
+    rule_handler_test.go:33: severity=9 -> review/high_severity
+--- PASS: TestRuleHandlerThreshold (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_2 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_6 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_7 (0.00s)
+    --- PASS: TestRuleHandlerThreshold/severity_9 (0.00s)
+=== RUN   TestRuleHandlerInvalidEvent
+    rule_handler_test.go:57: error text: handle event: invalid event field: severity
+    rule_handler_test.go:58: errors.Is(ErrInvalidEvent)=true; errors.As(ValidationError)=true
+--- PASS: TestRuleHandlerInvalidEvent (0.00s)
+=== RUN   TestRuleHandlerContext
+=== RUN   TestRuleHandlerContext/canceled
+=== RUN   TestRuleHandlerContext/deadline
+--- PASS: TestRuleHandlerContext (0.00s)
+    --- PASS: TestRuleHandlerContext/canceled (0.00s)
+    --- PASS: TestRuleHandlerContext/deadline (0.00s)
+=== RUN   TestSliceSourceOrderAndEOF
+    slice_source_test.go:29: demo_1, demo_2, EOF, EOF
+--- PASS: TestSliceSourceOrderAndEOF (0.00s)
+=== RUN   TestSliceSourceOwnsInput
+--- PASS: TestSliceSourceOwnsInput (0.00s)
+=== RUN   TestSliceSourceContextDoesNotConsume
+=== RUN   TestSliceSourceContextDoesNotConsume/canceled
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+=== RUN   TestSliceSourceContextDoesNotConsume/deadline
+    slice_source_test.go:67: context error preserved; next successful call still returns demo_1
+--- PASS: TestSliceSourceContextDoesNotConsume (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/canceled (0.00s)
+    --- PASS: TestSliceSourceContextDoesNotConsume/deadline (0.00s)
+=== RUN   TestSliceSourceEmpty
+--- PASS: TestSliceSourceEmpty (0.00s)
+PASS
+ok  	example.org/auguard/internal/pipeline	0.014s
