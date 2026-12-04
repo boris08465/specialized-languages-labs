@@ -1,0 +1,2 @@
+include:
+  - local: au_guard/.gitlab-ci.yml

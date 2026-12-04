@@ -1,0 +1,36 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.064s
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/authn	0.007s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.136s
+ok  	example.org/auguard/internal/config	0.003s
+ok  	example.org/auguard/internal/control	0.006s
+ok  	example.org/auguard/internal/events	0.003s
+ok  	example.org/auguard/internal/httpapi	0.074s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.133s
+ok  	example.org/auguard/internal/policy	0.007s
+ok  	example.org/auguard/internal/providers	0.004s
+ok  	example.org/auguard/internal/store	0.070s
+ok  	example.org/auguard/internal/tools	0.049s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.080s
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/authn	1.080s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.148s
+ok  	example.org/auguard/internal/config	1.015s
+ok  	example.org/auguard/internal/control	1.045s
+ok  	example.org/auguard/internal/events	1.148s
+ok  	example.org/auguard/internal/httpapi	1.393s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	1.291s
+ok  	example.org/auguard/internal/policy	2.762s
+ok  	example.org/auguard/internal/providers	2.654s
+ok  	example.org/auguard/internal/store	1.716s
+ok  	example.org/auguard/internal/tools	2.344s
+0 issues.
+No vulnerabilities found.
+GATE OK
+RELEASE OK dist/au-guard-0.13.0

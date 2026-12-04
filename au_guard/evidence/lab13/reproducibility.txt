@@ -1,0 +1,2 @@
+clean clone cmp exit=0
+SHA256 a29f9fe0e67876b8c959ed23c1d695e0829d9d34d2348dec4f86b55c72c27c27 both copies

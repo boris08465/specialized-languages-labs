@@ -1,0 +1,12 @@
+dist/au-guard-0.13.0/au-guard: go1.27.4-X:nodwarf5
+	path	example.org/auguard/cmd/au-guard
+	mod	example.org/auguard	(devel)	
+	dep	github.com/mattn/go-sqlite3	v1.14.49	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	CGO_ENABLED=1
+	build	GOARCH=amd64
+	build	GOEXPERIMENT=nodwarf5
+	build	GOOS=linux
+	build	GOAMD64=v1

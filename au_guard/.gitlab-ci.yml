@@ -8,6 +8,8 @@ check:
     GOTOOLCHAIN: "local"
     GOFLAGS: "-mod=vendor"
     CGO_ENABLED: "1"
+  before_script:
+    - cd au_guard
   script:
     - bash scripts/release.sh 0.13.0
   artifacts:

@@ -1,0 +1,6 @@
+go: inconsistent vendoring in /home/student/go-course/lab13-negative/au_guard:
+	github.com/mattn/go-sqlite3@v1.14.49: is explicitly required in go.mod, but not marked as explicit in vendor/modules.txt
+
+	To ignore the vendor directory, use -mod=readonly or -mod=mod.
+	To sync the vendor directory, run:
+		go mod vendor

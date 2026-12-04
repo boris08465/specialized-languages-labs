@@ -1,0 +1,20 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.089s
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/authn	0.006s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.123s
+ok  	example.org/auguard/internal/config	0.004s
+ok  	example.org/auguard/internal/control	0.008s
+ok  	example.org/auguard/internal/events	0.004s
+--- FAIL: TestRejectsSecondJSONValue (0.00s)
+    security_regression_test.go:94: second value reached application
+FAIL
+FAIL	example.org/auguard/internal/httpapi	0.041s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.118s
+ok  	example.org/auguard/internal/policy	0.007s
+ok  	example.org/auguard/internal/providers	0.002s
+ok  	example.org/auguard/internal/store	0.020s
+ok  	example.org/auguard/internal/tools	0.040s
+FAIL

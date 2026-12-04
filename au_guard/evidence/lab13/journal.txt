@@ -1,0 +1,4 @@
+Dec 04 21:31:26 host-15 systemd[1985]: Started au-guard.service - au_guard event service.
+Dec 04 21:31:26 host-15 au-guard[160985]: listening 127.0.0.1:8080
+Dec 04 21:31:26 host-15 au-guard[160985]: {"time":"2026-12-04T21:31:26.436863453+03:00","level":"INFO","msg":"request","request_id":"49afd1712a781eecb465b050ecc3916b","route":"/healthz","status":200,"category":"ok","run_id":"","duration_ms":0}
+Dec 04 21:31:26 host-15 au-guard[160985]: {"time":"2026-12-04T21:31:26.445666126+03:00","level":"INFO","msg":"request","request_id":"ff60768e07ada526fad0f08f03e8d446","route":"/readyz","status":200,"category":"ok","run_id":"","duration_ms":0}
