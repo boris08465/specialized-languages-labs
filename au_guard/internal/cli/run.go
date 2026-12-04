@@ -17,6 +17,9 @@ import (
 
 // Run borrows in/out/errOut. It closes only input files it opens itself.
 func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
+	if len(args) > 0 && args[0] == "token" {
+		return runToken(args[1:], out, errOut)
+	}
 	if len(args) > 0 && args[0] == "serve" {
 		return runServe(ctx, args[1:], errOut)
 	}

@@ -1,2 +1,4 @@
 /bin/
 /testdata/artifacts/report.json
+*.token
+/var/

@@ -3,9 +3,12 @@ package cli
 import (
 	"context"
 	"errors"
+	"example.org/auguard/internal/authn"
+	"example.org/auguard/internal/control"
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/httpapi"
 	"example.org/auguard/internal/pipeline"
+	"example.org/auguard/internal/tools"
 	"flag"
 	"fmt"
 	"io"
@@ -26,6 +29,8 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	flags := flag.NewFlagSet("serve", flag.ContinueOnError)
 	flags.SetOutput(io.Discard)
 	addr := flags.String("addr", "127.0.0.1:8080", "local listen address")
+	tokensFile := flags.String("tokens-file", "", "private token config")
+	artifactRoot := flags.String("artifact-root", "testdata/artifacts", "trusted artifact root")
 	if err := flags.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			fmt.Fprintln(errOut, "serve --addr 127.0.0.1:8080")
@@ -36,11 +41,26 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	}
 	host, _, err := net.SplitHostPort(*addr)
 	ip := net.ParseIP(host)
-	if err != nil || ip == nil || !ip.IsLoopback() || flags.NArg() != 0 {
+	if err != nil || ip == nil || !ip.IsLoopback() || flags.NArg() != 0 || *tokensFile == "" {
 		fmt.Fprintln(errOut, "ERR_ARGUMENTS")
 		return 2
 	}
-	api := &httpapi.Server{Ingestor: coreAdapter{}, Readiness: coreAdapter{}, Logger: slog.New(slog.NewJSONHandler(errOut, nil))}
+	records, err := authn.LoadTokens(*tokensFile)
+	if err != nil {
+		fmt.Fprintln(errOut, "ERR_TOKEN_CONFIG")
+		return 4
+	}
+	reader, err := tools.NewArtifactReader(*artifactRoot, tools.ArtifactLimit)
+	if err != nil {
+		fmt.Fprintln(errOut, "ERR_ARTIFACT_ROOT")
+		return 4
+	}
+	defer reader.Close()
+	hasher, err := tools.NewHashArtifact(reader, tools.DefaultHashConfig())
+	if err != nil {
+		return 4
+	}
+	api := &httpapi.Server{Ingestor: coreAdapter{}, Readiness: coreAdapter{}, Logger: slog.New(slog.NewJSONHandler(errOut, nil)), Records: records, Reader: reader, Hasher: hasher, Controls: control.NewMemory()}
 	srv := httpapi.NewHTTPServer(ctx, *addr, api.Handler())
 	listener, err := net.Listen("tcp", *addr)
 	if err != nil {

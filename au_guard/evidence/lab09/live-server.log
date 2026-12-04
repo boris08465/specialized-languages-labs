@@ -1,0 +1,22 @@
+listening 127.0.0.1:8080
+{"time":"2026-12-04T20:48:34.407512184+03:00","level":"INFO","msg":"request","request_id":"a9732ab45fb7d0c4a11795bf996ace69","route":"unmatched","status":401,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.408671128+03:00","level":"INFO","msg":"tool","request_id":"41c9705ec4e670adfb94179a4c981216","actor_id":"student-reader","role":"reader","tool":"read_artifact","outcome":"allowed","approval_id":""}
+{"time":"2026-12-04T20:48:34.408717125+03:00","level":"INFO","msg":"request","request_id":"41c9705ec4e670adfb94179a4c981216","route":"unmatched","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.409652498+03:00","level":"INFO","msg":"tool","request_id":"78cf12810f2cb98fe255690310ff9688","actor_id":"student-reader","role":"reader","tool":"hash_artifact","outcome":"denied","approval_id":""}
+{"time":"2026-12-04T20:48:34.409680733+03:00","level":"INFO","msg":"request","request_id":"78cf12810f2cb98fe255690310ff9688","route":"unmatched","status":403,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.412822827+03:00","level":"INFO","msg":"tool","request_id":"a7beea331f30d6b292972bb3495c9580","actor_id":"student-operator","role":"operator","tool":"hash_artifact","outcome":"allowed","approval_id":""}
+{"time":"2026-12-04T20:48:34.412861573+03:00","level":"INFO","msg":"request","request_id":"a7beea331f30d6b292972bb3495c9580","route":"unmatched","status":200,"duration_ms":2}
+{"time":"2026-12-04T20:48:34.413431887+03:00","level":"INFO","msg":"tool","request_id":"69fbc4d7056ef603e0e6179ee4b6ec0c","actor_id":"student-operator","role":"operator","tool":"hash_artifact","outcome":"denied","approval_id":""}
+{"time":"2026-12-04T20:48:34.413453578+03:00","level":"INFO","msg":"request","request_id":"69fbc4d7056ef603e0e6179ee4b6ec0c","route":"unmatched","status":400,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.414079395+03:00","level":"INFO","msg":"tool","request_id":"6c84d907ae3d91e77c8181c5f20ffcb2","actor_id":"student-operator","role":"operator","tool":"read_artifact","outcome":"denied","approval_id":""}
+{"time":"2026-12-04T20:48:34.41409872+03:00","level":"INFO","msg":"request","request_id":"6c84d907ae3d91e77c8181c5f20ffcb2","route":"unmatched","status":422,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.414810519+03:00","level":"INFO","msg":"request","request_id":"589ca37f1dc30d115904f740c30c3372","route":"unmatched","status":400,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.415496008+03:00","level":"INFO","msg":"tool","request_id":"04779244f0108b8c209c7921df8814c8","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"requested","approval_id":"81a0cacc3c629ae4facfa2e1fc8ab2e8"}
+{"time":"2026-12-04T20:48:34.41553497+03:00","level":"INFO","msg":"request","request_id":"04779244f0108b8c209c7921df8814c8","route":"unmatched","status":201,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.416054985+03:00","level":"INFO","msg":"tool","request_id":"f9c45a7d78a32f7cfcff47fc35628510","actor_id":"course-admin","role":"administrator","tool":"confirm","outcome":"confirmed","approval_id":"81a0cacc3c629ae4facfa2e1fc8ab2e8"}
+{"time":"2026-12-04T20:48:34.416068378+03:00","level":"INFO","msg":"request","request_id":"f9c45a7d78a32f7cfcff47fc35628510","route":"unmatched","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.416742316+03:00","level":"INFO","msg":"request","request_id":"95687804c2df3ce33d29457a01d4ef59","route":"unmatched","status":403,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.417250853+03:00","level":"INFO","msg":"tool","request_id":"48770f2c81c88ac803a6d5dda6b71663","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"allowed","approval_id":"81a0cacc3c629ae4facfa2e1fc8ab2e8"}
+{"time":"2026-12-04T20:48:34.417390183+03:00","level":"INFO","msg":"request","request_id":"48770f2c81c88ac803a6d5dda6b71663","route":"unmatched","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:48:34.418160386+03:00","level":"INFO","msg":"request","request_id":"9702b3de4a1a5db502dc1d9a6f7f8b74","route":"unmatched","status":409,"duration_ms":0}
+ERR_CANCELED

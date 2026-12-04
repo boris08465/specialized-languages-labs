@@ -1,0 +1,132 @@
+[
+  {
+    "actor_role": "unauthenticated",
+    "path": "/v1/tools/read_artifact",
+    "status": 401,
+    "request_id": "a9732ab45fb7d0c4a11795bf996ace69",
+    "response": {
+      "error": "unauthenticated"
+    }
+  },
+  {
+    "actor_role": "reader",
+    "path": "/v1/tools/read_artifact",
+    "status": 200,
+    "request_id": "41c9705ec4e670adfb94179a4c981216",
+    "response": {
+      "path": "alpha.txt",
+      "bytes": "bGFiMDYgZml4dHVyZSBhbHBoYQo=",
+      "size": 20
+    }
+  },
+  {
+    "actor_role": "reader",
+    "path": "/v1/tools/hash_artifact",
+    "status": 403,
+    "request_id": "78cf12810f2cb98fe255690310ff9688",
+    "response": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/hash_artifact",
+    "status": 200,
+    "request_id": "a7beea331f30d6b292972bb3495c9580",
+    "response": {
+      "path": "alpha.txt",
+      "sha256": "a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b",
+      "bytes": 20
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/hash_artifact",
+    "status": 400,
+    "request_id": "69fbc4d7056ef603e0e6179ee4b6ec0c",
+    "response": {
+      "error": "bad_json"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/read_artifact",
+    "status": 422,
+    "request_id": "6c84d907ae3d91e77c8181c5f20ffcb2",
+    "response": {
+      "error": "tool_failed"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/approvals",
+    "status": 400,
+    "request_id": "589ca37f1dc30d115904f740c30c3372",
+    "response": {
+      "error": "bad_json"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/approvals",
+    "status": 201,
+    "request_id": "04779244f0108b8c209c7921df8814c8",
+    "response": {
+      "id": "81a0cacc3c629ae4facfa2e1fc8ab2e8",
+      "actor_id": "student-operator",
+      "tool": "mark_reviewed",
+      "target_id": "evt-007",
+      "digest": "5bf59f3d400909d03c125bbc1c6ad95830669b6f5a2c639f63896bff6783ef4e",
+      "status": "pending",
+      "created_at": "2026-12-04T17:48:34.415400906Z",
+      "expires_at": "2026-12-04T17:50:34.415400906Z"
+    }
+  },
+  {
+    "actor_role": "administrator",
+    "path": "/v1/approvals/81a0cacc3c629ae4facfa2e1fc8ab2e8/confirm",
+    "status": 200,
+    "request_id": "f9c45a7d78a32f7cfcff47fc35628510",
+    "response": {
+      "id": "81a0cacc3c629ae4facfa2e1fc8ab2e8",
+      "actor_id": "student-operator",
+      "confirmer_id": "course-admin",
+      "tool": "mark_reviewed",
+      "target_id": "evt-007",
+      "digest": "5bf59f3d400909d03c125bbc1c6ad95830669b6f5a2c639f63896bff6783ef4e",
+      "status": "confirmed",
+      "created_at": "2026-12-04T17:48:34.415400906Z",
+      "expires_at": "2026-12-04T17:50:34.415400906Z"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 403,
+    "request_id": "95687804c2df3ce33d29457a01d4ef59",
+    "response": {
+      "error": "forbidden"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 200,
+    "request_id": "48770f2c81c88ac803a6d5dda6b71663",
+    "response": {
+      "event_id": "evt-007",
+      "actor_id": "student-operator",
+      "resolution_code": "investigated",
+      "approval_id": "81a0cacc3c629ae4facfa2e1fc8ab2e8"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 409,
+    "request_id": "9702b3de4a1a5db502dc1d9a6f7f8b74",
+    "response": {
+      "error": "conflict"
+    }
+  }
+]

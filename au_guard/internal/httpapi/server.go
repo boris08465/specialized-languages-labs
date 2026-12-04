@@ -13,7 +13,10 @@ import (
 	"net/http"
 	"time"
 
+	"example.org/auguard/internal/authn"
+	"example.org/auguard/internal/control"
 	"example.org/auguard/internal/events"
+	"example.org/auguard/internal/tools"
 )
 
 type Ingestor interface {
@@ -25,6 +28,10 @@ type Server struct {
 	Readiness Readiness
 	Logger    *slog.Logger
 	random    io.Reader
+	Records   []authn.TokenRecord
+	Reader    *tools.ArtifactReader
+	Hasher    *tools.HashArtifact
+	Controls  control.Backend
 }
 type requestIDKey struct{}
 
@@ -65,13 +72,29 @@ func (s *Server) Handler() http.Handler {
 		}
 		writeJSON(w, 200, map[string]string{"status": "ready"})
 	})
-	mux.HandleFunc("/v1/events", s.ingest)
+	protected := http.NewServeMux()
+	protected.HandleFunc("/v1/events", s.ingest)
+	protected.HandleFunc("/v1/tools/read_artifact", s.readTool)
+	protected.HandleFunc("/v1/tools/hash_artifact", s.readTool)
+	protected.HandleFunc("/v1/tools/mark_reviewed", s.markReviewed)
+	protected.HandleFunc("/v1/approvals", s.createApproval)
+	protected.HandleFunc("/v1/approvals/", s.approvalAction)
+	protected.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { WriteProblem(w, 404, "not_found") })
+	mux.Handle("/v1/", authn.Middleware(s.Records, protected))
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { WriteProblem(w, 404, "not_found") })
 	return s.withRequestID(mux)
 }
 
 func (s *Server) ingest(w http.ResponseWriter, r *http.Request) {
 	if !method(w, r, http.MethodPost) {
+		return
+	}
+	p, ok := principal(w, r)
+	if !ok {
+		return
+	}
+	if p.Role != authn.Operator && p.Role != authn.Administrator {
+		WriteProblem(w, 403, "forbidden")
 		return
 	}
 	contentType, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
@@ -114,6 +137,7 @@ func (s *Server) ingest(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
+	s.logTool(r, p, "ingest", "allowed", "")
 	writeJSON(w, 200, d)
 }
 

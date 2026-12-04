@@ -3,7 +3,10 @@ package httpapi
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/base64"
 	"errors"
+	"example.org/auguard/internal/authn"
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/pipeline"
 	"io"
@@ -25,8 +28,11 @@ func (f ingestFunc) Ingest(ctx context.Context, e events.Event) (events.Decision
 type readyFunc func(context.Context) error
 
 func (f readyFunc) Ping(ctx context.Context) error { return f(ctx) }
+
+var testOperatorToken = base64.RawURLEncoding.EncodeToString([]byte(strings.Repeat("o", 32)))
+
 func testServer() *Server {
-	return &Server{Ingestor: ingestFunc(func(ctx context.Context, e events.Event) (events.Decision, error) {
+	return &Server{Records: []authn.TokenRecord{{ActorID: "operator", Role: authn.Operator, SHA256: sha256.Sum256([]byte(testOperatorToken))}}, Ingestor: ingestFunc(func(ctx context.Context, e events.Event) (events.Decision, error) {
 		return (pipeline.RuleHandler{}).Handle(ctx, e)
 	}), Readiness: readyFunc(func(ctx context.Context) error { return ctx.Err() })}
 }
@@ -55,6 +61,7 @@ func TestHTTPRoutesAndInputs(t *testing.T) {
 				req.Header.Set("Content-Type", tt.ctype)
 			}
 			req.Header.Set("X-Request-ID", "client-chosen")
+			req.Header.Set("Authorization", "Bearer "+testOperatorToken)
 			out := httptest.NewRecorder()
 			handler.ServeHTTP(out, req)
 			if out.Code != tt.status {
@@ -102,7 +109,8 @@ func TestHTTPRequestIDsAndSafeLogs(t *testing.T) {
 	for i := 0; i < 2; i++ {
 		req := httptest.NewRequest("POST", "/v1/events", strings.NewReader(validHTTPEvent))
 		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Authorization", "Bearer PRIVATE_AUTH_MARKER")
+		req.Header.Set("Authorization", "Bearer "+testOperatorToken)
+		req.Header.Set("Authorization", "Bearer "+testOperatorToken)
 		out := httptest.NewRecorder()
 		handler.ServeHTTP(out, req)
 		id := out.Header().Get("X-Request-ID")
@@ -136,6 +144,7 @@ func TestHTTPContextAndLimits(t *testing.T) {
 	})
 	req := httptest.NewRequest("POST", "/v1/events", strings.NewReader(validHTTPEvent)).WithContext(ctx)
 	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+testOperatorToken)
 	out := httptest.NewRecorder()
 	api.Handler().ServeHTTP(out, req)
 	if out.Code != 408 {
@@ -167,7 +176,10 @@ func TestHTTPBaseContextShutdown(t *testing.T) {
 	go func() { served <- srv.Serve(listener) }()
 	response := make(chan error, 1)
 	go func() {
-		resp, err := http.Post("http://"+listener.Addr().String()+"/v1/events", "application/json", strings.NewReader(validHTTPEvent))
+		req, _ := http.NewRequest("POST", "http://"+listener.Addr().String()+"/v1/events", strings.NewReader(validHTTPEvent))
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", "Bearer "+testOperatorToken)
+		resp, err := http.DefaultClient.Do(req)
 		if err == nil {
 			io.Copy(io.Discard, resp.Body)
 			resp.Body.Close()
