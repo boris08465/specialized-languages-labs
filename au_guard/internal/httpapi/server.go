@@ -23,9 +23,13 @@ type Ingestor interface {
 	Ingest(context.Context, events.Event) (events.Decision, error)
 }
 type Readiness interface{ Ping(context.Context) error }
+type EventRecorder interface {
+	RecordEvent(context.Context, string, string, events.Event, events.Decision) error
+}
 type Server struct {
 	Ingestor  Ingestor
 	Readiness Readiness
+	Recorder  EventRecorder
 	Logger    *slog.Logger
 	random    io.Reader
 	Records   []authn.TokenRecord
@@ -136,6 +140,16 @@ func (s *Server) ingest(w http.ResponseWriter, r *http.Request) {
 			WriteProblem(w, 500, "processing_failed")
 		}
 		return
+	}
+	if s.Recorder != nil {
+		if err := s.Recorder.RecordEvent(r.Context(), RequestID(r.Context()), p.ActorID, ev, d); err != nil {
+			if errors.Is(err, control.ErrConflict) {
+				WriteProblem(w, 409, "event_conflict")
+			} else {
+				WriteProblem(w, 500, "storage_failed")
+			}
+			return
+		}
 	}
 	s.logTool(r, p, "ingest", "allowed", "")
 	writeJSON(w, 200, d)

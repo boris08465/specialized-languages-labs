@@ -35,7 +35,15 @@ type Review struct {
 	ActorID        string `json:"actor_id"`
 	ResolutionCode string `json:"resolution_code"`
 	ApprovalID     string `json:"approval_id"`
+	Replayed       bool   `json:"-"`
 }
+type actionKey struct{}
+
+func WithActionKey(ctx context.Context, key string) context.Context {
+	return context.WithValue(ctx, actionKey{}, key)
+}
+func ActionKey(ctx context.Context) string { key, _ := ctx.Value(actionKey{}).(string); return key }
+
 type AuditEntry struct {
 	RequestID, ActorID, Role, Tool, Outcome, ApprovalID, TargetID, DetailsHash string
 	At                                                                         time.Time
@@ -180,7 +188,7 @@ func (m *Memory) ConsumeApproval(ctx context.Context, request, id string, p auth
 	}
 	a.Status = "consumed"
 	m.approvals[id] = a
-	review := Review{target, p.ActorID, resolution, id}
+	review := Review{EventID: target, ActorID: p.ActorID, ResolutionCode: resolution, ApprovalID: id}
 	m.reviews = append(m.reviews, review)
 	m.auditLocked(request, p, tool, "allowed", id, target, hash)
 	return review, nil

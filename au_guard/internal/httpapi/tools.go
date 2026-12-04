@@ -239,10 +239,21 @@ func (s *Server) markReviewed(w http.ResponseWriter, r *http.Request) {
 		WriteProblem(w, 503, "controls_unavailable")
 		return
 	}
-	review, err := s.Controls.ConsumeApproval(r.Context(), RequestID(r.Context()), body.ApprovalID, p, "mark_reviewed", args.EventID, hash, args.ResolutionCode)
+	callCtx := r.Context()
+	if key := r.Header.Get("Idempotency-Key"); key != "" {
+		if len(key) > 128 || strings.ContainsAny(key, "\r\n\x00") {
+			WriteProblem(w, 400, "bad_idempotency_key")
+			return
+		}
+		callCtx = control.WithActionKey(callCtx, key)
+	}
+	review, err := s.Controls.ConsumeApproval(callCtx, RequestID(r.Context()), body.ApprovalID, p, "mark_reviewed", args.EventID, hash, args.ResolutionCode)
 	if err != nil {
 		controlError(w, err)
 		return
+	}
+	if review.Replayed {
+		w.Header().Set("Idempotency-Replayed", "true")
 	}
 	s.logTool(r, p, "mark_reviewed", "allowed", body.ApprovalID)
 	writeJSON(w, 200, review)

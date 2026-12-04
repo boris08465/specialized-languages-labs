@@ -1,0 +1,109 @@
+[
+  {
+    "actor_role": "operator",
+    "path": "/v1/events",
+    "status": 200,
+    "replayed": false,
+    "response": {
+      "event_id": "evt-sql-01",
+      "action": "observe",
+      "reason": "low_severity"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/events",
+    "status": 409,
+    "replayed": false,
+    "response": {
+      "error": "event_conflict"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/approvals",
+    "status": 201,
+    "replayed": false,
+    "response": {
+      "id": "2d29b358b2971db67e397e6ea724d16c",
+      "actor_id": "student-operator",
+      "tool": "mark_reviewed",
+      "target_id": "evt-sql-01",
+      "digest": "9d1f8cc84443beb2c1bba9a83b6a774c216ea77a745d2731f445760912d03ddd",
+      "status": "pending",
+      "created_at": "2026-12-04T17:56:51.620414626Z",
+      "expires_at": "2026-12-04T17:58:51.620414626Z"
+    }
+  },
+  {
+    "actor_role": "administrator",
+    "path": "/v1/approvals/2d29b358b2971db67e397e6ea724d16c/confirm",
+    "status": 200,
+    "replayed": false,
+    "response": {
+      "id": "2d29b358b2971db67e397e6ea724d16c",
+      "actor_id": "student-operator",
+      "confirmer_id": "course-admin",
+      "tool": "mark_reviewed",
+      "target_id": "evt-sql-01",
+      "digest": "9d1f8cc84443beb2c1bba9a83b6a774c216ea77a745d2731f445760912d03ddd",
+      "status": "confirmed",
+      "created_at": "2026-12-04T17:56:51.620414626Z",
+      "expires_at": "2026-12-04T17:58:51.620414626Z"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 200,
+    "replayed": false,
+    "response": {
+      "event_id": "evt-sql-01",
+      "actor_id": "student-operator",
+      "resolution_code": "investigated",
+      "approval_id": "2d29b358b2971db67e397e6ea724d16c"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 200,
+    "replayed": true,
+    "response": {
+      "event_id": "evt-sql-01",
+      "actor_id": "student-operator",
+      "resolution_code": "investigated",
+      "approval_id": "2d29b358b2971db67e397e6ea724d16c"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 409,
+    "replayed": false,
+    "response": {
+      "error": "conflict"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 409,
+    "replayed": false,
+    "response": {
+      "error": "conflict"
+    }
+  },
+  {
+    "actor_role": "operator",
+    "path": "/v1/tools/mark_reviewed",
+    "status": 200,
+    "replayed": true,
+    "response": {
+      "event_id": "evt-sql-01",
+      "actor_id": "student-operator",
+      "resolution_code": "investigated",
+      "approval_id": "2d29b358b2971db67e397e6ea724d16c"
+    }
+  }
+]

@@ -7,6 +7,7 @@ export GOPROXY=off
 export GOENV=off
 export GOWORK=off
 export GOFLAGS=
+export CGO_ENABLED=1
 
 expected=$(cat toolchain.txt)
 actual=$(go version)

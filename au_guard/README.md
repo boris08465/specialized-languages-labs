@@ -22,3 +22,5 @@ go run ./cmd/artifact-demo
 Лабораторная 8: `./bin/au-guard serve --addr 127.0.0.1:8080`; API GET /healthz, GET /readyz, POST /v1/events. Серверный request ID, строгий JSON и ограничение тела 1 MiB.
 
 Лабораторная 9: сначала `./bin/au-guard token init --out-dir "$HOME/.config/au_guard"`, затем `./bin/au-guard serve --addr 127.0.0.1:8080 --artifact-root testdata/artifacts --tokens-file "$HOME/.config/au_guard/tokens.json"`. Init выводит только manifest с путями. Токены не выводятся. Защищённые /v1/ маршруты требуют Bearer; значения credentials нельзя помещать в историю команд. Образец формата: tokens.example.json.
+
+Лабораторная 10: serve принимает `--db ./var/state.db`, транзакционно сохраняет события, decisions, audit и approvals в SQLite. Хранилище и конфигурация закрываются при завершении; var/ исключён из Git. Readiness проверяет БД.

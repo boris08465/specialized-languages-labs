@@ -22,7 +22,7 @@ func TestServeBindFailureAndArguments(t *testing.T) {
 		t.Fatal(err)
 	}
 	var diag bytes.Buffer
-	if code := cli.Run(context.Background(), []string{"serve", "--addr", listener.Addr().String(), "--tokens-file", filepath.Join(dir, "tokens.json"), "--artifact-root", "../../testdata/artifacts"}, nil, io.Discard, &diag); code != 4 {
+	if code := cli.Run(context.Background(), []string{"serve", "--addr", listener.Addr().String(), "--tokens-file", filepath.Join(dir, "tokens.json"), "--artifact-root", "../../testdata/artifacts", "--db", filepath.Join(t.TempDir(), "private", "state.db")}, nil, io.Discard, &diag); code != 4 {
 		t.Fatalf("bind code=%d", code)
 	}
 	for _, args := range [][]string{{"serve", "--addr", "0.0.0.0:8080"}, {"serve", "--addr", "bad"}, {"serve", "--unknown"}} {

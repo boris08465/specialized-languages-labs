@@ -1,0 +1,21 @@
+listening 127.0.0.1:8080
+{"time":"2026-12-04T20:56:51.61178312+03:00","level":"INFO","msg":"tool","request_id":"b94d819044a44068544fe14e662e3b97","actor_id":"student-operator","role":"operator","tool":"ingest","outcome":"allowed","approval_id":""}
+{"time":"2026-12-04T20:56:51.611859045+03:00","level":"INFO","msg":"request","request_id":"b94d819044a44068544fe14e662e3b97","route":"/v1/events","status":200,"duration_ms":10}
+{"time":"2026-12-04T20:56:51.615630628+03:00","level":"INFO","msg":"request","request_id":"f65b435e1c50d9cc5ceda97f6636c5ee","route":"/v1/events","status":409,"duration_ms":0}
+{"time":"2026-12-04T20:56:51.626693267+03:00","level":"INFO","msg":"tool","request_id":"8de6573eb6213991c8ee36f12e92ab31","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"requested","approval_id":"2d29b358b2971db67e397e6ea724d16c"}
+{"time":"2026-12-04T20:56:51.626803941+03:00","level":"INFO","msg":"request","request_id":"8de6573eb6213991c8ee36f12e92ab31","route":"unmatched","status":201,"duration_ms":7}
+{"time":"2026-12-04T20:56:51.636468853+03:00","level":"INFO","msg":"tool","request_id":"8536d5d80c88638594e12b1e91c801b2","actor_id":"course-admin","role":"administrator","tool":"confirm","outcome":"confirmed","approval_id":"2d29b358b2971db67e397e6ea724d16c"}
+{"time":"2026-12-04T20:56:51.636508865+03:00","level":"INFO","msg":"request","request_id":"8536d5d80c88638594e12b1e91c801b2","route":"unmatched","status":200,"duration_ms":8}
+ERR_CANCELED
+listening 127.0.0.1:8080
+{"time":"2026-12-04T20:56:51.660187406+03:00","level":"INFO","msg":"tool","request_id":"df3c43ad437f2332b1a075f4f6c0ef34","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"allowed","approval_id":"2d29b358b2971db67e397e6ea724d16c"}
+{"time":"2026-12-04T20:56:51.660265766+03:00","level":"INFO","msg":"request","request_id":"df3c43ad437f2332b1a075f4f6c0ef34","route":"unmatched","status":200,"duration_ms":6}
+{"time":"2026-12-04T20:56:51.661942249+03:00","level":"INFO","msg":"tool","request_id":"c97fa893cfe20808b2c7114c1b2f5f5c","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"allowed","approval_id":"2d29b358b2971db67e397e6ea724d16c"}
+{"time":"2026-12-04T20:56:51.662105961+03:00","level":"INFO","msg":"request","request_id":"c97fa893cfe20808b2c7114c1b2f5f5c","route":"unmatched","status":200,"duration_ms":0}
+{"time":"2026-12-04T20:56:51.669594488+03:00","level":"INFO","msg":"request","request_id":"d592cadb10d2842930b7d9f5d8dc8a79","route":"unmatched","status":409,"duration_ms":6}
+{"time":"2026-12-04T20:56:51.677483598+03:00","level":"INFO","msg":"request","request_id":"d8789a40d87a18095395628afe1e9689","route":"unmatched","status":409,"duration_ms":6}
+ERR_CANCELED
+listening 127.0.0.1:8080
+{"time":"2026-12-04T20:56:51.695105844+03:00","level":"INFO","msg":"tool","request_id":"2546afe83629377e8c3b7ac567936be5","actor_id":"student-operator","role":"operator","tool":"mark_reviewed","outcome":"allowed","approval_id":"2d29b358b2971db67e397e6ea724d16c"}
+{"time":"2026-12-04T20:56:51.695157649+03:00","level":"INFO","msg":"request","request_id":"2546afe83629377e8c3b7ac567936be5","route":"unmatched","status":200,"duration_ms":0}
+ERR_CANCELED
