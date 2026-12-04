@@ -1,0 +1,113 @@
+=== RUN   TestReplayModelResponse
+--- PASS: TestReplayModelResponse (0.00s)
+=== RUN   TestReplayModelCanceled
+--- PASS: TestReplayModelCanceled (0.00s)
+=== RUN   TestResponseAndSchemaBoundaries
+--- PASS: TestResponseAndSchemaBoundaries (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers	0.013s
+=== RUN   TestWireAndRoundtrip
+--- PASS: TestWireAndRoundtrip (0.00s)
+=== RUN   TestFailuresAndAttemptBounds
+=== RUN   TestFailuresAndAttemptBounds/unknown
+=== RUN   TestFailuresAndAttemptBounds/trailing
+=== RUN   TestFailuresAndAttemptBounds/large
+=== RUN   TestFailuresAndAttemptBounds/empty
+=== RUN   TestFailuresAndAttemptBounds/multi
+=== RUN   TestFailuresAndAttemptBounds/reason
+=== RUN   TestFailuresAndAttemptBounds/unauthorized
+=== RUN   TestFailuresAndAttemptBounds/rate
+=== RUN   TestFailuresAndAttemptBounds/unavailable
+=== RUN   TestFailuresAndAttemptBounds/timeout
+--- PASS: TestFailuresAndAttemptBounds (1.02s)
+    --- PASS: TestFailuresAndAttemptBounds/unknown (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/trailing (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/large (0.01s)
+    --- PASS: TestFailuresAndAttemptBounds/empty (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/multi (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/reason (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/unauthorized (0.00s)
+    --- PASS: TestFailuresAndAttemptBounds/rate (0.11s)
+    --- PASS: TestFailuresAndAttemptBounds/unavailable (0.11s)
+    --- PASS: TestFailuresAndAttemptBounds/timeout (0.78s)
+=== RUN   TestConfigAndStructured
+--- PASS: TestConfigAndStructured (0.01s)
+PASS
+ok  	example.org/auguard/internal/providers/openaicompatible	1.050s
+=== RUN   TestFixtures
+--- PASS: TestFixtures (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers/replay	0.003s
+=== RUN   TestClosedDescriptorAfterSignalIsCancellation
+--- PASS: TestClosedDescriptorAfterSignalIsCancellation (0.00s)
+=== RUN   TestRunSuccess
+--- PASS: TestRunSuccess (0.00s)
+=== RUN   TestRunEmpty
+--- PASS: TestRunEmpty (0.00s)
+=== RUN   TestRunArguments
+=== RUN   TestRunArguments/#00
+=== RUN   TestRunArguments/unknown
+=== RUN   TestRunArguments/ingest_--unknown
+=== RUN   TestRunArguments/ingest_--input
+=== RUN   TestRunArguments/ingest_--workers_zero
+=== RUN   TestRunArguments/ingest_--workers_0
+=== RUN   TestRunArguments/ingest_--workers_17
+=== RUN   TestRunArguments/ingest_--queue_0
+=== RUN   TestRunArguments/ingest_--queue_65
+=== RUN   TestRunArguments/ingest_--max-events_0
+=== RUN   TestRunArguments/ingest_--max-events_1001
+=== RUN   TestRunArguments/ingest_--timeout_0s
+=== RUN   TestRunArguments/ingest_--timeout_-1s
+=== RUN   TestRunArguments/ingest_--timeout_99ms
+=== RUN   TestRunArguments/ingest_--timeout_bad
+=== RUN   TestRunArguments/ingest_extra
+--- PASS: TestRunArguments (0.00s)
+    --- PASS: TestRunArguments/#00 (0.00s)
+    --- PASS: TestRunArguments/unknown (0.00s)
+    --- PASS: TestRunArguments/ingest_--unknown (0.00s)
+    --- PASS: TestRunArguments/ingest_--input (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_zero (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--workers_17 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--queue_65 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_0 (0.00s)
+    --- PASS: TestRunArguments/ingest_--max-events_1001 (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_0s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_-1s (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_99ms (0.00s)
+    --- PASS: TestRunArguments/ingest_--timeout_bad (0.00s)
+    --- PASS: TestRunArguments/ingest_extra (0.00s)
+=== RUN   TestRunBadData
+--- PASS: TestRunBadData (0.00s)
+=== RUN   TestRunLineBoundary
+    run_test.go:84: record bytes=65536 exit=0
+    run_test.go:84: record bytes=65537 exit=3
+--- PASS: TestRunLineBoundary (0.00s)
+=== RUN   TestRunPartialOutput
+--- PASS: TestRunPartialOutput (0.00s)
+=== RUN   TestRunMaxEvents
+--- PASS: TestRunMaxEvents (0.00s)
+=== RUN   TestRunFile
+--- PASS: TestRunFile (0.00s)
+=== RUN   TestRunIOErrors
+--- PASS: TestRunIOErrors (0.00s)
+=== RUN   TestRunContextCodes
+--- PASS: TestRunContextCodes (0.00s)
+=== RUN   TestRunBorrowedStreamsNotClosed
+    run_test.go:182: borrowed stdin/stdout/stderr remain open
+--- PASS: TestRunBorrowedStreamsNotClosed (0.00s)
+=== RUN   TestRunContextDuringRead
+=== RUN   TestRunContextDuringRead/cancel
+    run_test.go:228: blocked cooperative read: exit=130
+=== RUN   TestRunContextDuringRead/deadline
+    run_test.go:228: blocked cooperative read: exit=5
+--- PASS: TestRunContextDuringRead (0.40s)
+    --- PASS: TestRunContextDuringRead/cancel (0.00s)
+    --- PASS: TestRunContextDuringRead/deadline (0.40s)
+=== RUN   TestServeBindFailureAndArguments
+--- PASS: TestServeBindFailureAndArguments (0.01s)
+=== RUN   TestVersion
+--- PASS: TestVersion (0.00s)
+PASS
+ok  	example.org/auguard/internal/cli	0.418s

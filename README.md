@@ -64,3 +64,7 @@ bash scripts/check.sh
 ## Лабораторная работа 12
 
 Проект: `au_guard/`; отчёт: `au_guard/reports/lab12.md`; проверенная версия: тег `lab12`.
+
+## Лабораторная работа 14
+
+Проект: `au_guard/`; отчёт: `au_guard/reports/lab14.md`; проверенная версия: тег `lab14`.

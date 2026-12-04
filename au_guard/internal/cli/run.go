@@ -20,6 +20,9 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	if len(args) > 0 && args[0] == "version" {
 		return runVersion(args[1:], out)
 	}
+	if len(args) > 0 && args[0] == "model" {
+		return runModel(ctx, args[1:], out)
+	}
 	if len(args) > 0 && args[0] == "token" {
 		return runToken(args[1:], out, errOut)
 	}
