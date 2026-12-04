@@ -1,0 +1,2 @@
+{"time":"2026-12-04T21:48:33.997350642+03:00","level":"INFO","msg":"mcp_tool","request_id":"ba002ec9a9e0577a81719758f4d8ef11","actor_id":"local-stdio","tool":"read_artifact","outcome":"success"}
+{"time":"2026-12-04T21:48:34.008229309+03:00","level":"INFO","msg":"mcp_tool","request_id":"85467b58c726cd534095f83ea0ea5017","actor_id":"local-stdio","tool":"hash_artifact","outcome":"success"}

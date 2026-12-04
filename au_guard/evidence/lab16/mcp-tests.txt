@@ -1,0 +1,14 @@
+=== RUN   TestSDKReadOnlyBoundary
+--- PASS: TestSDKReadOnlyBoundary (0.03s)
+=== RUN   TestReaderHashPolicy
+--- PASS: TestReaderHashPolicy (0.01s)
+=== RUN   TestMCPHelperProcess
+--- PASS: TestMCPHelperProcess (0.00s)
+=== RUN   TestStdioTransportAndCorruption
+=== RUN   TestStdioTransportAndCorruption/0
+=== RUN   TestStdioTransportAndCorruption/1
+--- PASS: TestStdioTransportAndCorruption (0.02s)
+    --- PASS: TestStdioTransportAndCorruption/0 (0.01s)
+    --- PASS: TestStdioTransportAndCorruption/1 (0.01s)
+PASS
+ok  	example.org/auguard/internal/mcpadapter	0.068s

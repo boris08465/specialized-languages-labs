@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"example.org/auguard/internal/authn"
+	"example.org/auguard/internal/policy"
 	"example.org/auguard/internal/providers"
 	"time"
 )
@@ -71,4 +72,28 @@ func (r *Registry) validate(name string, raw json.RawMessage) (registered, json.
 	}
 	canonical, hash, target, e := x.validate.Canonicalize(raw)
 	return x, canonical, hash, target, e
+}
+
+// InvokeRead reuses registry validation, principal policy, timeout and result limits.
+func (r *Registry) InvokeRead(ctx context.Context, p authn.Principal, name string, raw json.RawMessage) (json.RawMessage, string, error) {
+	item, args, hash, _, e := r.validate(name, raw)
+	if e != nil {
+		return nil, "", e
+	}
+	if item.desc.Class == "write" || !policy.CanInvoke(p, policy.Tool(name)) {
+		return nil, hash, errors.New("denied")
+	}
+	ctx, cancel := context.WithTimeout(ctx, item.desc.Timeout)
+	defer cancel()
+	result, e := item.tool.Execute(ctx, p, args)
+	if e != nil {
+		return nil, hash, e
+	}
+	if ctx.Err() != nil {
+		return nil, hash, ctx.Err()
+	}
+	if len(result) > item.desc.MaxResult || !json.Valid(result) {
+		return nil, hash, errors.New("invalid tool result")
+	}
+	return result, hash, nil
 }

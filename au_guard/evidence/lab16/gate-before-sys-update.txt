@@ -1,0 +1,55 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.053s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	0.081s
+ok  	example.org/auguard/internal/authn	0.014s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.136s
+ok  	example.org/auguard/internal/config	0.007s
+ok  	example.org/auguard/internal/control	0.008s
+ok  	example.org/auguard/internal/events	0.004s
+ok  	example.org/auguard/internal/httpapi	0.047s
+ok  	example.org/auguard/internal/mcpadapter	0.130s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.123s
+ok  	example.org/auguard/internal/policy	0.011s
+ok  	example.org/auguard/internal/providers	0.003s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.440s
+ok  	example.org/auguard/internal/providers/replay	0.004s
+ok  	example.org/auguard/internal/store	0.030s
+ok  	example.org/auguard/internal/tools	0.034s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.102s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	1.228s
+ok  	example.org/auguard/internal/authn	1.071s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.194s
+ok  	example.org/auguard/internal/config	1.020s
+ok  	example.org/auguard/internal/control	1.114s
+ok  	example.org/auguard/internal/events	1.152s
+ok  	example.org/auguard/internal/httpapi	1.194s
+ok  	example.org/auguard/internal/mcpadapter	3.978s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	1.284s
+ok  	example.org/auguard/internal/policy	1.292s
+ok  	example.org/auguard/internal/providers	1.092s
+ok  	example.org/auguard/internal/providers/openaicompatible	2.101s
+ok  	example.org/auguard/internal/providers/replay	1.029s
+ok  	example.org/auguard/internal/store	1.104s
+ok  	example.org/auguard/internal/tools	1.094s
+0 issues.
+=== Symbol Results ===
+
+No vulnerabilities found.
+
+Your code is affected by 0 vulnerabilities.
+This scan also found 0 vulnerabilities in packages you import and 1
+vulnerability in modules you require, but your code doesn't appear to call these
+vulnerabilities.
+Use '-show verbose' for more details.
+GATE OK

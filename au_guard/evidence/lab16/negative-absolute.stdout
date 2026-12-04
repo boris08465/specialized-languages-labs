@@ -1,0 +1,1 @@
+{"_meta":{"io.modelcontextprotocol/serverInfo":{"name":"au-guard","version":"0.16.0"}},"ttlMs":0,"cacheScope":"public","contents":[{"uri":"guard://policy","mimeType":"text/plain","text":"local-stdio/operator; read_artifact + hash_artifact; maximum 65536 bytes; no write/network tools"}],"resultType":"complete"}

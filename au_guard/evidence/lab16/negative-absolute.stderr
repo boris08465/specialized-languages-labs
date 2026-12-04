@@ -1,0 +1,2 @@
+{"time":"2026-12-04T21:52:13.251518831+03:00","level":"INFO","msg":"mcp_tool","request_id":"03efcbbb6d35c965d70aaa3e64126f03","actor_id":"local-stdio","tool":"read_artifact","outcome":"denied"}
+ERR_MCP_CLIENT

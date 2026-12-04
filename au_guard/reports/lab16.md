@@ -1,0 +1,11 @@
+# Лабораторная работа 16
+
+Официальный github.com/modelcontextprotocol/go-sdk закреплён на v1.7.0; manifests и vendor обновлены. MCP adapter регистрирует ровно read_artifact и hash_artifact через typed mcp.AddTool, с обязательным path и additionalProperties:false. Общий agent.Registry повторяет schema/domain/policy/timeout/result проверки; tools.ArtifactReader и HashArtifact не дублируются. Trusted bootstrap задаёт local-stdio/operator, root проверяется internal/config, actor/role не принимаются в arguments. Write и approval tools не публикуются.
+
+guard://policy имеет MIME text/plain, сообщает identity, tools и предел65536. Неизвестный URI возвращает resource-not-found без системных путей. Audit хранит request ID, actor, tool и outcome без содержимого. Чтение fixture даёт ровно59 UTF-8 bytes безLF; SHA256=c7aecad021788316ecbaae181eb129c23da54939634528ed60211656d3d59177.
+
+SDK client tests проверили оба tools, точный текст/digest, list-tools/schema, /etc/passwd, traversal, symlink escape, missing/directory/oversize, лишние role/actor, отсутствие прироста успешного audit при отказе. Reader может read, hash требует operator. Отдельный subprocess transport test наследует только минимальное окружение и доказывает отсутствие API-key sentinel. В тестовой копии resource handler намеренно печатает debug в stdout: SDK обмен падает; обычный handler без этой строки проходит. Production stdout содержит только protocol bytes, slog направлен в stderr.
+
+Отдельные бинарники реально запущены CommandTransport-клиентом с5s deadline: client-success.jsonl и client-audit.jsonl. Негативные запуски с --path ../outside.txt и /etc/passwd дали код4; их stdout/stderr сохранены. Для повторения: `go build -mod=vendor -o bin/au-guard-mcp ./cmd/au-guard-mcp`; аналогично client; создать var/artifacts/fixtures/summary.txt с точной строкой и запустить bin/au-guard-mcp-client.
+
+Первый govulncheck сообщил GO-2026-5024 в golang.org/x/sys/windows v0.41.0, не импортируемом и не вызываемом наLinux. Модуль точечно обновлён до исправленного v0.44.0, SDK остался v1.7.0. Повторный gate: 0 issues; No vulnerabilities found. Первоначальный подробный вывод сохранён отдельно, не отредактирован. Test/race/vet/lint/vuln и project check прошли. Тег сдачи: lab16.

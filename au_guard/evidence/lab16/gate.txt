@@ -1,0 +1,47 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.043s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	0.040s
+ok  	example.org/auguard/internal/authn	0.025s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.151s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/control	0.014s
+ok  	example.org/auguard/internal/events	0.006s
+ok  	example.org/auguard/internal/httpapi	0.112s
+ok  	example.org/auguard/internal/mcpadapter	0.071s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	0.129s
+ok  	example.org/auguard/internal/policy	0.009s
+ok  	example.org/auguard/internal/providers	0.005s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.799s
+ok  	example.org/auguard/internal/providers/replay	0.004s
+ok  	example.org/auguard/internal/store	0.031s
+ok  	example.org/auguard/internal/tools	0.033s
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.137s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+?   	example.org/auguard/cmd/hash-demo	[no test files]
+ok  	example.org/auguard/internal/agent	1.227s
+ok  	example.org/auguard/internal/authn	1.037s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.360s
+ok  	example.org/auguard/internal/config	1.029s
+ok  	example.org/auguard/internal/control	1.010s
+ok  	example.org/auguard/internal/events	1.015s
+ok  	example.org/auguard/internal/httpapi	1.292s
+ok  	example.org/auguard/internal/mcpadapter	3.317s
+?   	example.org/auguard/internal/observe	[no test files]
+ok  	example.org/auguard/internal/pipeline	1.158s
+ok  	example.org/auguard/internal/policy	1.014s
+ok  	example.org/auguard/internal/providers	1.051s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.922s
+ok  	example.org/auguard/internal/providers/replay	1.154s
+ok  	example.org/auguard/internal/store	1.068s
+ok  	example.org/auguard/internal/tools	1.055s
+0 issues.
+No vulnerabilities found.
+GATE OK
